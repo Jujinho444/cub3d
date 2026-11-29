@@ -3,49 +3,49 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 17:06:46 by aganz             #+#    #+#             */
-/*   Updated: 2026/11/15 17:38:18 by aganz            ###   ########.fr       */
+/*   Created: 2026/11/29 08:45:23 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:45:23 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-char	**append_line(char **filecontent, char *line)
+char	**append_line(char **lines, char *line)
 {
 	int		length;
 	int		i;
-	char	**newfilecontent;
+	char	**new_lines;
 
 	i = 0;
-	length = chartab_length(filecontent);
-	newfilecontent = malloc(sizeof(char *) * (length + 2));
-	if (!newfilecontent)
+	length = chartab_length(lines);
+	new_lines = malloc(sizeof(char *) * (length + 2));
+	if (!new_lines)
 	{
-		free_char_tab(filecontent);
+		free_char_tab(lines);
 		free(line);
 		system_error("malloc");
 		return (NULL);
 	}
 	while (i < length)
 	{
-		newfilecontent[i] = filecontent[i];
+		new_lines[i] = lines[i];
 		i++;
 	}
-	newfilecontent[length] = line;
-	newfilecontent[length + 1] = NULL;
-	free(filecontent);
-	return (newfilecontent);
+	new_lines[length] = line;
+	new_lines[length + 1] = NULL;
+	free(lines);
+	return (new_lines);
 }
 
 char	**read_file(int fd)
 {
-	char	**filecontent;
+	char	**lines;
 	char	*line;
 
-	filecontent = ft_calloc(1, sizeof(char *));
-	if (!filecontent)
+	lines = ft_calloc(1, sizeof(char *));
+	if (!lines)
 	{
 		system_error("malloc");
 		return (NULL);
@@ -53,25 +53,25 @@ char	**read_file(int fd)
 	line = get_next_line(fd);
 	while (line)
 	{
-		filecontent = append_line(filecontent, line);
-		if (!filecontent)
+		lines = append_line(lines, line);
+		if (!lines)
 		{
 			gnl_cleanup();
 			return (NULL);
 		}
 		line = get_next_line(fd);
 	}
-	return (filecontent);
+	return (lines);
 }
 
 char	**load_file(char *path)
 {
 	int		fd;
-	char	**file;
+	char	**lines;
 
 	if (!check_extension(path))
 		return (NULL);
-	if (!check_path(path))
+	if (!check_not_directory(path))
 		return (NULL);
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
@@ -79,21 +79,21 @@ char	**load_file(char *path)
 		system_error(path);
 		return (NULL);
 	}
-	file = read_file(fd);
+	lines = read_file(fd);
 	close(fd);
-	return (file);
+	return (lines);
 }
 
-int	parse_content(char **file, t_scene *scene)
+int	parse_content(char **lines, t_scene *scene)
 {
 	int	map_index;
 
-	map_index = parse_identifiers(file, scene);
+	map_index = parse_identifiers(lines, scene);
 	if (!map_index)
 		return (0);
-	if (!get_map_size(file, map_index, &scene->map))
+	if (!get_map_size(lines, map_index, &scene->map))
 		return (0);
-	if (!build_map_grid(file, map_index, &scene->map))
+	if (!build_map_grid(lines, map_index, &scene->map))
 		return (0);
 	if (!validate_map(scene))
 		return (0);
@@ -102,17 +102,17 @@ int	parse_content(char **file, t_scene *scene)
 
 int	parse_file(char *path, t_scene *scene)
 {
-	char	**file;
+	char	**lines;
 
-	file = load_file(path);
-	if (!file)
+	lines = load_file(path);
+	if (!lines)
 		return (0);
-	if (!parse_content(file, scene))
+	if (!parse_content(lines, scene))
 	{
 		free_scene(scene);
-		free_char_tab(file);
+		free_char_tab(lines);
 		return (0);
 	}
-	free_char_tab(file);
+	free_char_tab(lines);
 	return (1);
 }

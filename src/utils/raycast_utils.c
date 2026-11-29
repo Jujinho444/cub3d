@@ -41,7 +41,7 @@ t_vector	get_delta_dist(t_vector ray_dir)
 	return (delta_dist);
 }
 
-t_point	get_ray_cell(t_player *player)
+t_point	get_player_cell(t_player *player)
 {
 	t_point	cell;
 

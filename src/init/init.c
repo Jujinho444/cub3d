@@ -32,14 +32,14 @@ void	init_player(t_game *game)
 
 	player = &game->player;
 	player->position = game->scene.start_position;
-	if (game->scene.start_direction == 'N')
-		player->direction = new_vector(0, -1);
-	else if (game->scene.start_direction == 'S')
-		player->direction = new_vector(0, 1);
-	else if (game->scene.start_direction == 'E')
-		player->direction = new_vector(1, 0);
-	else if (game->scene.start_direction == 'W')
-		player->direction = new_vector(-1, 0);
+	if (game->scene.start_orientation == 'N')
+		player->direction = vec_new(0, -1);
+	else if (game->scene.start_orientation == 'S')
+		player->direction = vec_new(0, 1);
+	else if (game->scene.start_orientation == 'E')
+		player->direction = vec_new(1, 0);
+	else if (game->scene.start_orientation == 'W')
+		player->direction = vec_new(-1, 0);
 	perpendicular_right = vec_perpendicular_right(player->direction);
-	player->camera_plane = vec_scale(perpendicular_right, PLANE);
+	player->camera_plane = vec_scale(perpendicular_right, CAMERA_PLANE_LENGTH);
 }

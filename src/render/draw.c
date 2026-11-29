@@ -6,7 +6,7 @@
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 23:34:02 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/27 23:34:02 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/11/28 10:02:37 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,34 +20,10 @@ void	put_pixel(t_img *img, int x, int y, int color)
 		return ;
 	if (y < 0 || y >= img->height)
 		return ;
-	pixel_address = img->data_address + y * img->line_length
+	pixel_address = img->data_address + y * img->size_line
 		+ x * (img->bits_per_pixel / 8);
 	*(unsigned int *)pixel_address = color;
 }
-/*
-void	draw_background(t_game *game)
-{
-	int		x;
-	int		y;
-	t_img	*frame;
-
-	frame = &game->mlx.frame_buffer;
-	y = 0;
-	while (y < frame->height)
-	{
-		x = 0;
-		while (x < frame->width)
-		{
-			if (y < (frame->height / 2))
-				put_pixel(frame, x, y, game->scene.ceiling_color);
-			else
-				put_pixel(frame, x, y, game->scene.floor_color);
-			x++;
-		}
-		y++;
-	}
-}
-*/
 
 void	draw_square(t_img *img, t_point pixel, int size, int color)
 {
@@ -67,7 +43,7 @@ void	draw_square(t_img *img, t_point pixel, int size, int color)
 	}
 }
 
-void	draw_ray(t_game *game, t_vector direction, t_vector position)
+void	draw_minimap_ray(t_game *game, t_vector direction, t_vector position)
 {
 	double	px;
 	double	py;
@@ -76,11 +52,11 @@ void	draw_ray(t_game *game, t_vector direction, t_vector position)
 
 	img = &game->mlx.frame_buffer;
 	i = 0;
-	while (i < TILE)
+	while (i < MINIMAP_TILE)
 	{
-		px = position.x * TILE + direction.x * i;
-		py = position.y * TILE + direction.y * i;
-		put_pixel(img, (int)px, (int)py, MINIMAP_DIRECTION);
+		px = position.x * MINIMAP_TILE + direction.x * i;
+		py = position.y * MINIMAP_TILE + direction.y * i;
+		put_pixel(img, (int)px, (int)py, MINIMAP_FOV_COLOR);
 		i++;
 	}
 }
@@ -98,8 +74,8 @@ void	draw_column(t_game *game, t_column *col, int x)
 	}
 	while (y <= col->draw_end)
 	{
-		color = get_texel(col->texture, col->tex_x, (int)col->tex_position);
-		col->tex_position += col->tex_step;
+		color = get_texel(col->texture, col->tex_x, (int)col->tex_y);
+		col->tex_y += col->tex_step;
 		put_pixel(&game->mlx.frame_buffer, x, y, color);
 		y++;
 	}

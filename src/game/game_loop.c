@@ -18,10 +18,10 @@ int	game_loop(t_game *game)
 	double	current_time;
 
 	current_time = get_time_seconds();
-	delta_time = current_time - game->last_frame;
-	game->last_frame = current_time;
-	if (delta_time > MAX_DELTATIME)
-		delta_time = MAX_DELTATIME;
+	delta_time = current_time - game->last_frame_time;
+	game->last_frame_time = current_time;
+	if (delta_time > MAX_DELTA_TIME)
+		delta_time = MAX_DELTA_TIME;
 	if (delta_time < 0)
 		delta_time = 0;
 	update_player(game, delta_time);

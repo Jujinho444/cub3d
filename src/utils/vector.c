@@ -12,7 +12,7 @@
 
 #include "cub3d.h"
 
-t_vector	new_vector(double x, double y)
+t_vector	vec_new(double x, double y)
 {
 	t_vector	result;
 
@@ -48,7 +48,7 @@ t_vector	vec_perpendicular_right(t_vector vector)
 	return (result);
 }
 
-t_vector	rotate_vector(t_vector vector, double angle)
+t_vector	vec_rotate(t_vector vector, double angle)
 {
 	t_vector	result;
 

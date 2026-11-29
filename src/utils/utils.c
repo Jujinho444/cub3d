@@ -24,7 +24,7 @@ int	chartab_length(char **tab)
 	return (i);
 }
 
-int	skip_spaces(char *line)
+int	count_leading_spaces(char *line)
 {
 	int	i;
 
@@ -34,15 +34,15 @@ int	skip_spaces(char *line)
 	return (i);
 }
 
-int	is_empty(char *line)
+int	is_blank_line(char *line)
 {
 	int	i;
 
-	i = skip_spaces(line);
+	i = count_leading_spaces(line);
 	return (line[i] == '\n' || line[i] == '\0');
 }
 
-int	format_error(char *msg)
+int	print_error(char *msg)
 {
 	write(STDERR_FILENO, "Error\n", 6);
 	ft_putendl_fd(msg, STDERR_FILENO);

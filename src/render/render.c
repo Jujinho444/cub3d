@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 22:26:51 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/27 22:29:05 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 08:44:57 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:45:07 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,23 @@ static void	set_tex_coord(t_column *col, t_ray *ray, int line_height)
 {
 	int	raw_start;
 
-	col->tex_x = col->texture->width * ray->point_of_impact;
-	if (ray->wall_type == WEST || ray->wall_type == SOUTH)
+	col->tex_x = col->texture->width * ray->wall_hit_x;
+	if (ray->wall_side == WEST || ray->wall_side == SOUTH)
 		col->tex_x = col->texture->width - col->tex_x - 1;
 	col->tex_step = 1.0 * col->texture->height / line_height;
 	raw_start = WIN_HEIGHT / 2 - line_height / 2;
-	col->tex_position = (col->draw_start - raw_start) * col->tex_step;
+	col->tex_y = (col->draw_start - raw_start) * col->tex_step;
 }
 
 void	init_column(t_column *col, t_ray *ray, t_game *game)
 {
 	int		line_height;
-	double	dist_to_wall;
+	double	perp_wall_dist;
 
-	dist_to_wall = ray->distance_to_wall;
-	if (dist_to_wall < MIN_DIST_TO_WALL)
-		dist_to_wall = MIN_DIST_TO_WALL;
-	line_height = WIN_HEIGHT / dist_to_wall;
+	perp_wall_dist = ray->perp_wall_dist;
+	if (perp_wall_dist < MIN_PERP_WALL_DIST)
+		perp_wall_dist = MIN_PERP_WALL_DIST;
+	line_height = WIN_HEIGHT / perp_wall_dist;
 	if (line_height < 1)
 		line_height = 1;
 	col->draw_start = WIN_HEIGHT / 2 - line_height / 2;
@@ -41,7 +41,7 @@ void	init_column(t_column *col, t_ray *ray, t_game *game)
 		col->draw_start = 0;
 	if (col->draw_end >= WIN_HEIGHT)
 		col->draw_end = WIN_HEIGHT - 1;
-	col->texture = &game->textures[ray->wall_type];
+	col->texture = &game->textures[ray->wall_side];
 	set_tex_coord(col, ray, line_height);
 }
 
@@ -57,7 +57,7 @@ int	get_texel(t_img *texture, int x, int y)
 		y = 0;
 	if (y >= texture->height)
 		y = texture->height - 1;
-	texel_address = texture->data_address + y * texture->line_length
+	texel_address = texture->data_address + y * texture->size_line
 		+ x * (texture->bits_per_pixel / 8);
 	return (*(unsigned int *)texel_address);
 }
@@ -77,6 +77,6 @@ void	render_frame(t_game *game)
 		x++;
 	}
 	draw_minimap(game);
-	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window,
+	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
 		game->mlx.frame_buffer.img_ptr, 0, 0);
 }

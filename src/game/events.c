@@ -5,14 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 10:53:48 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/26 10:54:11 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 08:48:15 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:48:15 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	set_keys(t_keys *keys, int keycode, int value)
+static void	set_key_state(t_keys *keys, int keycode, int value)
 {
 	if (keycode == KEY_W)
 		keys->w = value;
@@ -33,12 +33,12 @@ int	handle_keypress(int keycode, t_game *game)
 	if (keycode == KEY_ESC)
 		close_game(game);
 	else
-		set_keys(&game->keys, keycode, 1);
+		set_key_state(&game->keys, keycode, 1);
 	return (0);
 }
 
 int	handle_keyrelease(int keycode, t_game *game)
 {
-	set_keys(&game->keys, keycode, 0);
+	set_key_state(&game->keys, keycode, 0);
 	return (0);
 }

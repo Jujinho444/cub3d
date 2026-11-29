@@ -41,10 +41,10 @@ int	cleanup_game(t_game *game)
 	if (game->mlx.mlx_ptr != NULL)
 	{
 		destroy_images(game);
-		if (game->mlx.window)
+		if (game->mlx.window_ptr)
 		{
-			mlx_destroy_window(game->mlx.mlx_ptr, game->mlx.window);
-			game->mlx.window = NULL;
+			mlx_destroy_window(game->mlx.mlx_ptr, game->mlx.window_ptr);
+			game->mlx.window_ptr = NULL;
 		}
 		mlx_destroy_display(game->mlx.mlx_ptr);
 		free(game->mlx.mlx_ptr);

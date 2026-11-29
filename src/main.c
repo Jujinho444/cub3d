@@ -14,11 +14,11 @@
 
 static void	setup_hooks(t_game *game)
 {
-	mlx_hook(game->mlx.window, DestroyNotify, StructureNotifyMask,
+	mlx_hook(game->mlx.window_ptr, DestroyNotify, StructureNotifyMask,
 		close_game, game);
-	mlx_hook(game->mlx.window, KeyPress, KeyPressMask,
+	mlx_hook(game->mlx.window_ptr, KeyPress, KeyPressMask,
 		handle_keypress, game);
-	mlx_hook(game->mlx.window, KeyRelease, KeyReleaseMask,
+	mlx_hook(game->mlx.window_ptr, KeyRelease, KeyReleaseMask,
 		handle_keyrelease, game);
 }
 
@@ -28,7 +28,7 @@ int	main(int argc, char **argv)
 
 	if (argc != 2)
 	{
-		format_error("Wrong number of arguments in program");
+		print_error("Wrong number of arguments in program");
 		return (1);
 	}
 	init_game(&game);
@@ -45,7 +45,7 @@ int	main(int argc, char **argv)
 	}
 	setup_hooks(&game);
 	mlx_loop_hook(game.mlx.mlx_ptr, game_loop, &game);
-	game.last_frame = get_time_seconds();
+	game.last_frame_time = get_time_seconds();
 	mlx_loop(game.mlx.mlx_ptr);
 	cleanup_game(&game);
 	return (0);

@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 21:26:12 by aganz             #+#    #+#             */
-/*   Updated: 2026/11/16 21:41:49 by aganz            ###   ########.fr       */
+/*   Created: 2026/11/29 08:45:34 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:45:34 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	get_map_size(char **filecontent, int start, t_map *map)
+int	get_map_size(char **lines, int start, t_map *map)
 {
 	int	width;
 	int	height;
 
 	height = 0;
-	while (filecontent[start])
+	while (lines[start])
 	{
-		if (is_empty(filecontent[start])
-			&& (filecontent[start + 1] && !is_empty(filecontent[start + 1])))
-			return (format_error("Incorrect map, empty line inside map"));
-		width = line_length(filecontent[start]);
+		if (is_blank_line(lines[start])
+			&& (lines[start + 1] && !is_blank_line(lines[start + 1])))
+			return (print_error("Incorrect map, empty line inside map"));
+		width = line_length(lines[start]);
 		if (width > map->width)
 			map->width = width;
-		if (!is_empty(filecontent[start]))
+		if (!is_blank_line(lines[start]))
 			height++;
 		start++;
 	}
@@ -34,7 +34,7 @@ int	get_map_size(char **filecontent, int start, t_map *map)
 	return (1);
 }
 
-char	*create_row(int width)
+char	*create_padded_row(int width)
 {
 	char	*row;
 	int		i;
@@ -55,7 +55,7 @@ char	*create_row(int width)
 	return (row);
 }
 
-int	build_map_grid(char **filecontent, int start, t_map *map)
+int	build_map_grid(char **lines, int start, t_map *map)
 {
 	char	**grid;
 	char	*src;
@@ -67,7 +67,7 @@ int	build_map_grid(char **filecontent, int start, t_map *map)
 		return (system_error("malloc"));
 	while (i < map->height + 2)
 	{
-		grid[i] = create_row(map->width);
+		grid[i] = create_padded_row(map->width);
 		if (!grid[i])
 		{
 			free_char_tab(grid);
@@ -75,7 +75,7 @@ int	build_map_grid(char **filecontent, int start, t_map *map)
 		}
 		if (i >= 1 && i <= map->height)
 		{
-			src = filecontent[start + i - 1];
+			src = lines[start + i - 1];
 			ft_memcpy(grid[i] + 1, src, line_length(src));
 		}
 		i++;
@@ -89,11 +89,11 @@ int	is_map_line(char *line)
 	int	i;
 
 	i = 0;
-	if (is_empty(line))
+	if (is_blank_line(line))
 		return (0);
 	while (line[i] && line[i] != '\n')
 	{
-		if (!check_map_char(line[i]))
+		if (!is_valid_map_char(line[i]))
 			return (0);
 		i++;
 	}

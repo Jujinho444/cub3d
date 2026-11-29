@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 23:32:30 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/27 23:32:43 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 08:42:09 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:42:36 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,39 +40,39 @@
 # define KEY_ESC	65307
 
 //define speed
-# define MOVESPEED 3.0
-# define ROTSPEED 2.0
-# define PLANE 0.66
+# define MOVE_SPEED 3.0
+# define ROT_SPEED 2.0
+# define CAMERA_PLANE_LENGTH 0.66
 # define AXIS_X 0
 # define AXIS_Y 1
 # define COLOR_UNSET -1
 # define WALL_MARGIN 0.2
-# define MIN_DIST_TO_WALL 0.0001
-# define MAX_DELTATIME 0.05 // Delta time = seconds passed since last frame
-# define TILE 24
+# define MIN_PERP_WALL_DIST 0.0001
+# define MAX_DELTA_TIME 0.05 // Delta time = seconds passed since last frame
+# define MINIMAP_TILE 24
 # define MINIMAP_PLAYER_SIZE 6 // TILE divided by 4
 # define MINIMAP_WALL 0x000000
 # define MINIMAP_VOID 0xFFFFFF
 # define MINIMAP_FLOOR 0x00129A
 # define MINIMAP_PLAYER 0xEB3324
-# define MINIMAP_DIRECTION 0xFFFD55
+# define MINIMAP_FOV_COLOR 0xFFFD55
 # define MINIMAP_FOV_RAYS 42
 
-typedef enum e_textures
+typedef enum e_wall_side
 {
 	NORTH,
 	SOUTH,
 	WEST,
 	EAST,
 	TEX_COUNT
-}			t_textures;
+}			t_wall_side;
 
-typedef enum e_identifiers
+typedef enum e_identifier
 {
 	FLOOR = TEX_COUNT,
 	CEILING,
 	ID_COUNT
-}			t_identifiers;
+}			t_identifier;
 
 typedef struct s_vector
 {
@@ -91,7 +91,7 @@ typedef struct s_img
 	char	*data_address;
 	void	*img_ptr;
 	int		bits_per_pixel;
-	int		line_length;
+	int		size_line;
 	int		endian;
 	int		width;
 	int		height;
@@ -99,15 +99,15 @@ typedef struct s_img
 
 typedef struct s_ray
 {
-	double			distance_to_wall;
+	double			perp_wall_dist;
 	t_point			current_cell;
-	t_textures		wall_type;
-	double			point_of_impact;
+	t_wall_side		wall_side;
+	double			wall_hit_x;
 	t_vector		delta_dist;
 	t_vector		side_dist;
 	t_point			step;
 	t_vector		direction;
-	int				last_axis;
+	int				hit_axis;
 }				t_ray;
 
 typedef struct s_column
@@ -116,7 +116,7 @@ typedef struct s_column
 	int			draw_end;
 	t_img		*texture;
 	int			tex_x;
-	double		tex_position;
+	double		tex_y;
 	double		tex_step;
 }				t_column;
 
@@ -149,7 +149,7 @@ typedef struct s_scene
 	int			floor_color;
 	int			ceiling_color;
 	char		*texture_path[TEX_COUNT];
-	char		start_direction;
+	char		start_orientation;
 	t_vector	start_position;
 	t_map		map;
 }				t_scene;
@@ -157,7 +157,7 @@ typedef struct s_scene
 typedef struct s_mlx
 {
 	void	*mlx_ptr;
-	void	*window;
+	void	*window_ptr;
 	t_img	frame_buffer;
 }				t_mlx;
 
@@ -168,7 +168,7 @@ typedef struct s_game
 	t_player	player;
 	t_keys		keys;
 	t_scene		scene;
-	double		last_frame;
+	double		last_frame_time;
 }				t_game;
 
 // INIT
@@ -185,14 +185,14 @@ int			init_textures(t_game *game);
 
 // PARSING
 /*parse_file.c*/
-char		**append_line(char **filecontent, char *line);
+char		**append_line(char **lines, char *line);
 char		**read_file(int fd);
 char		**load_file(char *path);
-int			parse_content(char **file, t_scene *scene);
+int			parse_content(char **lines, t_scene *scene);
 int			parse_file(char *path, t_scene *scene);
 /*path_validation.c*/
 int			check_extension(char *filename);
-int			check_path(char *filename);
+int			check_not_directory(char *filename);
 // identifiers
 /*colors.c*/
 int			read_component(char *string, int *i, int *component);
@@ -201,11 +201,11 @@ int			parse_color(char *value);
 int			get_identifier(char *line);
 int			is_set(t_scene *scene, int id);
 int			all_found(t_scene *scene);
-/* parse_identifiers.c*/
+/* parse_identifier.c*/
 char		*extract_value(char *line, int id);
 int			store_value(t_scene *scene, int id, char *value);
-int			parse_line(char *filecontent_line, t_scene *scene);
-int			parse_identifiers(char **filecontent, t_scene *scene);
+int			parse_line(char *line, t_scene *scene);
+int			parse_identifiers(char **lines, t_scene *scene);
 // map
 /*map_utils.c*/
 int			line_length(char *line);
@@ -214,15 +214,15 @@ int			is_walkable(char c);
 int			set_player_start(t_scene *scene, char c, int y, int x);
 int			has_void_neighbour(char **grid, int y, int x);
 /*map_validation.c*/
-int			check_chars(t_map *map);
-int			check_closed(t_map *map);
-int			check_map_char(char c);
+int			check_map_chars(t_map *map);
+int			check_map_closed(t_map *map);
+int			is_valid_map_char(char c);
 int			find_player(t_scene *scene);
 int			validate_map(t_scene *scene);
 /*parse_map.c*/
-int			get_map_size(char **filecontent, int start, t_map *map);
-char		*create_row(int width);
-int			build_map_grid(char **filecontent, int start, t_map *map);
+int			get_map_size(char **lines, int start, t_map *map);
+char		*create_padded_row(int width);
+int			build_map_grid(char **lines, int start, t_map *map);
 int			is_map_line(char *line);
 
 // GAME
@@ -239,17 +239,18 @@ void		update_player(t_game *game, double delta_time);
 void		put_pixel(t_img *img, int x, int y, int color);
 void		draw_background(t_game *game);
 void		draw_square(t_img *img, t_point pixel, int size, int color);
-void		draw_ray(t_game *game, t_vector direction, t_vector position);
+void		draw_minimap_ray(t_game *game,
+				t_vector direction, t_vector position);
 void		draw_column(t_game *game, t_column *col, int x);
 /*minimap.c*/
 void		draw_minimap(t_game *game);
-void		draw_fov(t_game *game);
+void		draw_minimap_fov(t_game *game);
 void		draw_minimap_player(t_game *game);
-void		draw_2d_map(t_game *game);
+void		draw_minimap_grid(t_game *game);
 /*raycast.c*/
 void		init_ray(t_ray *ray, t_player *player, int screen_x);
-void		dda_loop(t_ray *ray, char **map_grid);
-void		set_wall_hit(t_ray *ray, t_player *player);
+void		find_wall(t_ray *ray, char **map_grid);
+void		compute_wall_hit(t_ray *ray, t_player *player);
 t_ray		cast_ray(t_game *game, int screen_x);
 /*render.c*/
 void		render_frame(t_game *game);
@@ -268,22 +269,22 @@ int			close_game(t_game *game);
 // UTILS
 /*utils.c*/
 int			chartab_length(char **tab);
-int			skip_spaces(char *line);
-int			is_empty(char *line);
-int			format_error(char *msg);
+int			count_leading_spaces(char *line);
+int			is_blank_line(char *line);
+int			print_error(char *msg);
 int			system_error(char *msg);
 /*vector.c*/
-t_vector	new_vector(double x, double y);
+t_vector	vec_new(double x, double y);
 t_vector	vec_add(t_vector vector_a, t_vector vector_b);
 t_vector	vec_scale(t_vector vector, double factor);
 t_vector	vec_perpendicular_right(t_vector vector);
-t_vector	rotate_vector(t_vector vector, double angle);
+t_vector	vec_rotate(t_vector vector, double angle);
 /*time.c*/
 double		get_time_seconds(void);
 /*raycast_utils.c*/
 t_vector	get_ray_dir(t_player *player, int screen_x);
 t_vector	get_delta_dist(t_vector ray_dir);
-t_point		get_ray_cell(t_player *player);
+t_point		get_player_cell(t_player *player);
 void		init_step_and_side(t_ray *ray, t_vector position);
 
 #endif

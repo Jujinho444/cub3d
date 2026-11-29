@@ -40,7 +40,7 @@ int	set_player_start(t_scene *scene, char c, int y, int x)
 {
 	if (is_player_char(c))
 	{
-		scene->start_direction = c;
+		scene->start_orientation = c;
 		scene->start_position.x = x + 0.5;
 		scene->start_position.y = y + 0.5;
 		return (1);

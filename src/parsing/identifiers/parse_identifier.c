@@ -21,7 +21,7 @@ char	*extract_value(char *line, int id)
 		i = 2;
 	else
 		i = 1;
-	line = line + skip_spaces(line) + i;
+	line = line + count_leading_spaces(line) + i;
 	result = ft_strtrim(line, " \n");
 	if (!result)
 	{
@@ -31,7 +31,7 @@ char	*extract_value(char *line, int id)
 	if (result[0] == '\0')
 	{
 		free(result);
-		format_error("identifier has empty value");
+		print_error("identifier has empty value");
 		return (NULL);
 	}
 	return (result);
@@ -46,7 +46,7 @@ int	store_value(t_scene *scene, int id, char *value)
 		if (ft_strchr(value, ' '))
 		{
 			free(value);
-			return (format_error("Space in texture path"));
+			return (print_error("Space in texture path"));
 		}
 		scene->texture_path[id] = value;
 		return (1);
@@ -67,9 +67,9 @@ int	parse_line(char *filecontent_line, t_scene *scene)
 
 	id = get_identifier(filecontent_line);
 	if (id == -1)
-		return (format_error("Unknown identifier"));
+		return (print_error("Unknown identifier"));
 	if (is_set(scene, id))
-		return (format_error("Identifier is duplicated"));
+		return (print_error("Identifier is duplicated"));
 	value = extract_value(filecontent_line, id);
 	if (!value)
 		return (0);
@@ -83,23 +83,23 @@ int	parse_identifiers(char **filecontent, t_scene *scene)
 	i = 0;
 	while (filecontent[i])
 	{
-		if (!is_empty(filecontent[i]))
+		if (!is_blank_line(filecontent[i]))
 		{
 			if (all_found(scene))
 			{
 				if (get_identifier(filecontent[i]) != -1)
-					return (format_error("identifier is duplicated"));
+					return (print_error("identifier is duplicated"));
 				return (i);
 			}
 			if (is_map_line(filecontent[i]))
-				return (format_error("missing element in header"));
+				return (print_error("missing element in header"));
 			if (!parse_line(filecontent[i], scene))
 				return (0);
 		}
 		i++;
 	}
 	if (all_found(scene))
-		return (format_error("missing map"));
+		return (print_error("missing map"));
 	else
-		return (format_error("missing element in header"));
+		return (print_error("missing element in header"));
 }

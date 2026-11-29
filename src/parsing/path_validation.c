@@ -18,13 +18,13 @@ int	check_extension(char *filename)
 
 	length = ft_strlen(filename);
 	if (length < 5 || ft_strncmp(filename + length - 4, ".cub", 4))
-		return (format_error("Wrong filename extension"));
+		return (print_error("Wrong filename extension"));
 	if (filename[length - 5] == '/')
-		return (format_error("Wrong filename extension"));
+		return (print_error("Wrong filename extension"));
 	return (1);
 }
 
-int	check_path(char *filename)
+int	check_not_directory(char *filename)
 {
 	int	fd;
 

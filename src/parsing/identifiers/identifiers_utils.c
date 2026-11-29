@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 11:14:50 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/26 11:14:50 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 08:45:58 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 08:46:06 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,27 @@
 
 int	get_identifier(char *line)
 {
-	static const char	*id[ID_COUNT] = {"NO", "SO", "WE", "EA", "F", "C"};
+	static const char	*identifiers[ID_COUNT] = {"NO", "SO",
+		"WE", "EA", "F", "C"};
 	int					index;
 
 	index = 0;
-	line = line + skip_spaces(line);
+	line = line + count_leading_spaces(line);
 	while (index < ID_COUNT)
 	{
-		if (!ft_strncmp(line, id[index], ft_strlen(id[index]))
-			&& line[ft_strlen(id[index])] == ' ')
+		if (!ft_strncmp(line, identifiers[index], ft_strlen(identifiers[index]))
+			&& line[ft_strlen(identifiers[index])] == ' ')
 			return (index);
 		index++;
 	}
 	return (-1);
 }
 
-int	is_set(t_scene *scene, int id)
+int	is_set(t_scene *scene, int identifier)
 {
-	if (id < TEX_COUNT)
-		return (scene->texture_path[id] != NULL);
-	else if (id == FLOOR)
+	if (identifier < TEX_COUNT)
+		return (scene->texture_path[identifier] != NULL);
+	else if (identifier == FLOOR)
 		return (scene->floor_color != COLOR_UNSET);
 	return (scene->ceiling_color != COLOR_UNSET);
 }
