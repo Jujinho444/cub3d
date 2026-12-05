@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_loop.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 10:54:20 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/26 10:54:29 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/05 17:55:22 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	game_loop(t_game *game)
 		delta_time = MAX_DELTATIME;
 	update_player(game, delta_time);
 	draw_background(game);
+	render_walls(game);
 	draw_minimap(game);
 	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window,
 		game->mlx.frame_buffer.img_ptr, 0, 0);

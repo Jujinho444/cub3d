@@ -6,7 +6,7 @@
 #    By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 22:24:18 by aganz             #+#    #+#              #
-#    Updated: 2026/11/28 14:32:41 by aganz            ###   ########.fr        #
+#    Updated: 2026/12/05 17:54:04 by aganz            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,8 @@ SRCS	=	src/main.c \
 			src/parsing/identifiers/identifiers_utils.c \
 			src/parsing/identifiers/parse_identifier.c \
 			src/game/game_loop.c src/game/events.c src/game/player.c \
-			src/render/draw.c src/render/minimap.c \
+			src/render/draw.c src/render/minimap.c src/render/raycasting.c \
+			src/render/draw_walls.c \
 			src/exit/cleanup.c src/exit/free.c src/exit/game_exit.c \
 			src/utils/utils.c src/utils/vector.c src/utils/time.c
 
