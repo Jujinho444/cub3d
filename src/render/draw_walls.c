@@ -6,34 +6,60 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:29:58 by aganz             #+#    #+#             */
-/*   Updated: 2026/12/05 18:03:04 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/05 23:07:10 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-int	get_wall_color(t_textures wall)
+int	get_texture_color(t_img *texture, int x, int y)
 {
-	if (wall == NORTH)
-		return (0xFF0000);
-	else if (wall == SOUTH)
-		return (0x0000FF);
-	else if (wall == WEST)
-		return (0x00FF00);
+	char	*address;
+
+	address = texture->data_address + y * texture->line_length
+		+ x * (texture->bits_per_pixel / 8);
+	return (*(unsigned int *)address);
+}
+
+void	compute_texture_x(t_game *game, t_ray *ray)
+{
+	int	width;
+
+	width = game->textures[ray->wall].width;
+	if (ray->last_axis == 0)
+		ray->point_of_impact = game->player.position.y + ray->distance_to_wall
+			* ray->ray_dir.y;
 	else
-		return (0xFFFF00);
+		ray->point_of_impact = game->player.position.x + ray->distance_to_wall
+			* ray->ray_dir.x;
+	ray->point_of_impact -= floor(ray->point_of_impact);
+	ray->tex_x = (int)(ray->point_of_impact * width);
+	if ((ray->last_axis == 0 && ray->ray_dir.x < 0)
+		|| (ray->last_axis == 1 && ray->ray_dir.y > 0))
+		ray->tex_x = width - ray->tex_x - 1;
 }
 
 void	draw_column(t_game *game, t_ray *ray, int x)
 {
-	int	color;
-	int	y;
+	t_img	*texture;
+	int		y;
+	int		tex_y;
+	double	tex_pos;
+	double	tex_step;
 
-	color = get_wall_color(ray->wall);
+	texture = &game->textures[ray->wall];
+	tex_step = (double)texture->height / ray->line_height;
+	tex_pos = (ray->draw_start - (WIN_HEIGHT / 2 - ray->line_height / 2))
+		* tex_step;
 	y = ray->draw_start;
 	while (y <= ray->draw_end)
 	{
-		put_pixel(&game->mlx.frame_buffer, x, y, color);
+		tex_y = (int)tex_pos;
+		if (tex_y >= texture->height)
+			tex_y = texture->height - 1;
+		put_pixel(&game->mlx.frame_buffer, x, y,
+				get_texture_color(texture, ray->tex_x, tex_y));
+		tex_pos += tex_step;
 		y++;
 	}
 }
@@ -50,6 +76,7 @@ void	render_walls(t_game *game)
 		init_step(game, &ray);
 		perform_dda(game, &ray);
 		set_wall_hit(&ray);
+		compute_texture_x(game, &ray);
 		compute_wall(&ray);
 		draw_column(game, &ray, x);
 		x++;

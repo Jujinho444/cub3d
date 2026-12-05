@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:00:40 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/05 18:02:40 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/05 23:07:54 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ typedef struct s_ray
 	t_point			current_position;
 	t_textures		wall;
 	double			point_of_impact;
+	int				tex_x;
 	t_vector		delta_dist;
 	t_vector		side_dist;
 	t_point			step;
@@ -231,7 +232,8 @@ void		draw_background(t_game *game);
 void		draw_square(t_img *img, t_point pixel, int size, int color);
 void		draw_ray(t_game *game, t_vector direction, t_vector position);
 /*draw_walls.c*/
-int			get_wall_color(t_textures wall);
+int			get_texture_color(t_img *texture, int x, int y);
+void		compute_texture_x(t_game *game, t_ray *ray);
 void		draw_column(t_game *game, t_ray *ray, int x);
 void		render_walls(t_game *game);
 /*minimap.c*/
