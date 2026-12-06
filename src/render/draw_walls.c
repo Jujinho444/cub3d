@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:29:58 by aganz             #+#    #+#             */
-/*   Updated: 2026/12/05 23:07:10 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/06 18:44:01 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	draw_column(t_game *game, t_ray *ray, int x)
 		if (tex_y >= texture->height)
 			tex_y = texture->height - 1;
 		put_pixel(&game->mlx.frame_buffer, x, y,
-				get_texture_color(texture, ray->tex_x, tex_y));
+			get_texture_color(texture, ray->tex_x, tex_y));
 		tex_pos += tex_step;
 		y++;
 	}

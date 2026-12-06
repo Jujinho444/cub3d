@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:00:40 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/05 23:07:54 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/06 18:40:48 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@
 # define COLOR_UNSET -1
 # define WALL_MARGIN 0.2
 # define MAX_DELTATIME 0.05 // Delta time is time passed since last frame
-# define TILE 24
+# define TILE 8
 # define MINIMAP_PLAYER_SIZE 6 // TILE divided by 4
 # define MINIMAP_WALL 0x000000
 # define MINIMAP_VOID 0xFFFFFF
