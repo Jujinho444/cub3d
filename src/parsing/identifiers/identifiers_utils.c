@@ -6,7 +6,7 @@
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 08:45:58 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 08:46:06 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/02 10:37:53 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	get_identifier(char *line)
 	return (-1);
 }
 
-int	is_set(t_scene *scene, int identifier)
+int	is_id_set(t_scene *scene, int identifier)
 {
 	if (identifier < TEX_COUNT)
 		return (scene->texture_path[identifier] != NULL);
@@ -39,14 +39,14 @@ int	is_set(t_scene *scene, int identifier)
 	return (scene->ceiling_color != COLOR_UNSET);
 }
 
-int	all_found(t_scene *scene)
+int	all_id_found(t_scene *scene)
 {
 	int	id;
 
 	id = 0;
 	while (id < ID_COUNT)
 	{
-		if (!is_set(scene, id))
+		if (!is_id_set(scene, id))
 			return (0);
 		id++;
 	}

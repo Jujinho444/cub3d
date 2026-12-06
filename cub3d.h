@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cub3d.h                                            :+:      :+:    :+:   */
+/*   identifiers_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 08:42:09 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 08:42:36 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/02 10:38:23 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/02 10:38:23 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,17 +46,9 @@
 # define AXIS_X 0
 # define AXIS_Y 1
 # define COLOR_UNSET -1
-# define WALL_MARGIN 0.2
 # define MIN_PERP_WALL_DIST 0.0001
 # define MAX_DELTA_TIME 0.05 // Delta time = seconds passed since last frame
-# define MINIMAP_TILE 24
-# define MINIMAP_PLAYER_SIZE 6 // TILE divided by 4
-# define MINIMAP_WALL 0x000000
-# define MINIMAP_VOID 0xFFFFFF
-# define MINIMAP_FLOOR 0x00129A
-# define MINIMAP_PLAYER 0xEB3324
-# define MINIMAP_FOV_COLOR 0xFFFD55
-# define MINIMAP_FOV_RAYS 42
+
 
 typedef enum e_wall_side
 {
@@ -199,8 +191,8 @@ int			read_component(char *string, int *i, int *component);
 int			parse_color(char *value);
 /*identifiers_utils.c*/
 int			get_identifier(char *line);
-int			is_set(t_scene *scene, int id);
-int			all_found(t_scene *scene);
+int			is_id_set(t_scene *scene, int id);
+int			all_id_found(t_scene *scene);
 /* parse_identifier.c*/
 char		*extract_value(char *line, int id);
 int			store_value(t_scene *scene, int id, char *value);
@@ -237,16 +229,8 @@ void		update_player(t_game *game, double delta_time);
 // RENDER
 /*draw.c*/
 void		put_pixel(t_img *img, int x, int y, int color);
-void		draw_background(t_game *game);
-void		draw_square(t_img *img, t_point pixel, int size, int color);
-void		draw_minimap_ray(t_game *game,
-				t_vector direction, t_vector position);
 void		draw_column(t_game *game, t_column *col, int x);
-/*minimap.c*/
-void		draw_minimap(t_game *game);
-void		draw_minimap_fov(t_game *game);
-void		draw_minimap_player(t_game *game);
-void		draw_minimap_grid(t_game *game);
+
 /*raycast.c*/
 void		init_ray(t_ray *ray, t_player *player, int screen_x);
 void		find_wall(t_ray *ray, char **map_grid);
@@ -279,6 +263,10 @@ t_vector	vec_add(t_vector vector_a, t_vector vector_b);
 t_vector	vec_scale(t_vector vector, double factor);
 t_vector	vec_perpendicular_right(t_vector vector);
 t_vector	vec_rotate(t_vector vector, double angle);
+/*vector_math.c*/
+double		vec_length(t_vector vector);
+t_vector	vec_normalize(t_vector vector);
+
 /*time.c*/
 double		get_time_seconds(void);
 /*raycast_utils.c*/

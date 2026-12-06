@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 08:44:57 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 08:45:07 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 08:53:16 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 19:10:21 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,6 @@ void	render_frame(t_game *game)
 		draw_column(game, &col, x);
 		x++;
 	}
-	draw_minimap(game);
 	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
 		game->mlx.frame_buffer.img_ptr, 0, 0);
 }

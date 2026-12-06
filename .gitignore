@@ -1,0 +1,19 @@
+# Exécutable et marqueurs
+cub3D
+.mandatory
+.bonus
+
+# Objets et dépendances
+obj/
+*.o
+*.d
+
+# Bibliothèques compilées
+*.a
+
+# Outils
+compile_commands.json
+.vscode/
+
+# Fichiers parasites de Windows (WSL)
+*:Zone.Identifier

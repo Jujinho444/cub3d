@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_identifier.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 11:14:41 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/26 11:14:41 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/02 10:39:23 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/02 10:39:33 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,45 +60,45 @@ int	store_value(t_scene *scene, int id, char *value)
 	return (*color != COLOR_UNSET);
 }
 
-int	parse_line(char *filecontent_line, t_scene *scene)
+int	parse_line(char *line, t_scene *scene)
 {
 	int		id;
 	char	*value;
 
-	id = get_identifier(filecontent_line);
+	id = get_identifier(line);
 	if (id == -1)
 		return (print_error("Unknown identifier"));
-	if (is_set(scene, id))
+	if (is_id_set(scene, id))
 		return (print_error("Identifier is duplicated"));
-	value = extract_value(filecontent_line, id);
+	value = extract_value(line, id);
 	if (!value)
 		return (0);
 	return (store_value(scene, id, value));
 }
 
-int	parse_identifiers(char **filecontent, t_scene *scene)
+int	parse_identifiers(char **lines, t_scene *scene)
 {
 	int	i;
 
 	i = 0;
-	while (filecontent[i])
+	while (lines[i])
 	{
-		if (!is_blank_line(filecontent[i]))
+		if (!is_blank_line(lines[i]))
 		{
-			if (all_found(scene))
+			if (all_id_found(scene))
 			{
-				if (get_identifier(filecontent[i]) != -1)
+				if (get_identifier(lines[i]) != -1)
 					return (print_error("identifier is duplicated"));
 				return (i);
 			}
-			if (is_map_line(filecontent[i]))
+			if (is_map_line(lines[i]))
 				return (print_error("missing element in header"));
-			if (!parse_line(filecontent[i], scene))
+			if (!parse_line(lines[i], scene))
 				return (0);
 		}
 		i++;
 	}
-	if (all_found(scene))
+	if (all_id_found(scene))
 		return (print_error("missing map"));
 	else
 		return (print_error("missing element in header"));

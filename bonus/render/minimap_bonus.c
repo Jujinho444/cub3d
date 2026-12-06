@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minimap.c                                          :+:      :+:    :+:   */
+/*   minimap_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 08:43:25 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 08:44:47 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/03 11:56:31 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/03 12:19:18 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cub3d.h"
+#include "cub3d_bonus.h"
 
 static int	minimap_colors(char c)
 {
@@ -23,21 +23,32 @@ static int	minimap_colors(char c)
 	return (COLOR_UNSET);
 }
 
+static t_vector	get_impact_position(t_vector pos, t_vector dir, double dist)
+{
+	t_vector	impact;
+
+	impact = vec_add(pos, vec_scale(dir, dist));
+	return (impact);
+}
+
 void	draw_minimap_fov(t_game *game)
 {
 	t_vector	ray_dir;
-	t_player	*player;
-	double		camera_x;
+	t_vector	impact_px;
+	t_vector	position_px;
+	int			screen_x;
 	int			i;
 
 	i = 0;
-	player = &game->player;
+	position_px = vec_scale(game->player.position, MINIMAP_TILE);
 	while (i < MINIMAP_FOV_RAYS)
 	{
-		camera_x = 2.0 * i / (MINIMAP_FOV_RAYS - 1) - 1;
-		ray_dir.x = player->direction.x + player->camera_plane.x * camera_x;
-		ray_dir.y = player->direction.y + player->camera_plane.y * camera_x;
-		draw_minimap_ray(game, ray_dir, player->position);
+		screen_x = i * (WIN_WIDTH - 1) / (MINIMAP_FOV_RAYS - 1);
+		ray_dir = get_ray_dir(&game->player, screen_x);
+		impact_px = vec_scale(get_impact_position(game->player.position,
+			ray_dir, game->z_buffer[screen_x]), MINIMAP_TILE);
+		draw_segment(&game->mlx.frame_buffer,
+			position_px, impact_px, MINIMAP_FOV_COLOR);
 		i++;
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 23:34:02 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/28 10:02:37 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/11/29 19:11:01 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/11/29 19:11:15 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,42 +23,6 @@ void	put_pixel(t_img *img, int x, int y, int color)
 	pixel_address = img->data_address + y * img->size_line
 		+ x * (img->bits_per_pixel / 8);
 	*(unsigned int *)pixel_address = color;
-}
-
-void	draw_square(t_img *img, t_point pixel, int size, int color)
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y < size)
-	{
-		x = 0;
-		while (x < size)
-		{
-			put_pixel(img, pixel.x + x, pixel.y + y, color);
-			x++;
-		}
-		y++;
-	}
-}
-
-void	draw_minimap_ray(t_game *game, t_vector direction, t_vector position)
-{
-	double	px;
-	double	py;
-	int		i;
-	t_img	*img;
-
-	img = &game->mlx.frame_buffer;
-	i = 0;
-	while (i < MINIMAP_TILE)
-	{
-		px = position.x * MINIMAP_TILE + direction.x * i;
-		py = position.y * MINIMAP_TILE + direction.y * i;
-		put_pixel(img, (int)px, (int)py, MINIMAP_FOV_COLOR);
-		i++;
-	}
 }
 
 void	draw_column(t_game *game, t_column *col, int x)
