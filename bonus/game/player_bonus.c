@@ -38,7 +38,7 @@ static void	move_player(t_game *game, t_vector	delta)
 		position->y = target.y;
 }
 
-static void	rotate_player(t_player *player, double angle)
+void	rotate_player(t_player *player, double angle)
 {
 	player->direction = vec_rotate(player->direction, angle);
 	player->camera_plane = vec_rotate(player->camera_plane, angle);

@@ -20,6 +20,11 @@ static void	setup_hooks(t_game *game)
 		handle_keypress, game);
 	mlx_hook(game->mlx.window_ptr, KeyRelease, KeyReleaseMask,
 		handle_keyrelease, game);
+	mlx_hook(game->mlx.window_ptr, MotionNotify, PointerMotionMask,
+		handle_mouse_move, game);
+	mlx_mouse_move(game->mlx.mlx_ptr, game->mlx.window_ptr,
+		WIN_WIDTH / 2, WIN_HEIGHT / 2);
+	game->mouse_x = WIN_WIDTH / 2;
 }
 
 int	main(int argc, char **argv)

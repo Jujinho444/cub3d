@@ -39,6 +39,9 @@
 # define KEY_RIGHT	65363
 # define KEY_ESC	65307
 
+//define mouse
+# define MOUSE_SENSITIVITY	0.0005
+
 //define speed
 # define MOVE_SPEED 3.0
 # define ROT_SPEED 2.0
@@ -49,7 +52,7 @@
 # define WALL_MARGIN 0.2
 # define MIN_PERP_WALL_DIST 0.0001
 # define MAX_DELTA_TIME 0.05 // Delta time = seconds passed since last frame
-# define MINIMAP_TILE 24
+# define MINIMAP_TILE 8
 # define MINIMAP_PLAYER_SIZE 6 // MINIMAP_TILE / 4
 # define MINIMAP_WALL 0x000000
 # define MINIMAP_VOID 0xFFFFFF
@@ -170,6 +173,7 @@ typedef struct s_game
 	t_scene		scene;
 	double		last_frame_time;
 	double		z_buffer[WIN_WIDTH];
+	int			mouse_x;
 }				t_game;
 
 // INIT
@@ -234,6 +238,10 @@ int			handle_keypress(int keycode, t_game *game);
 int			handle_keyrelease(int keycode, t_game *game);
 /*player_bonus.c*/
 void		update_player(t_game *game, double delta_time);
+/*mouse_bonus.c*/
+void		rotate_player(t_player *player, double angle);
+int			handle_mouse_move(int x, int y, t_game *game);
+void		update_mouse_move(t_game *game);
 
 // RENDER
 /*draw_bonus.c*/

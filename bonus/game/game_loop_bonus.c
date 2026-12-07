@@ -25,6 +25,7 @@ int	game_loop(t_game *game)
 	if (delta_time < 0)
 		delta_time = 0;
 	update_player(game, delta_time);
+	update_mouse_move(game);
 	render_frame(game);
 	return (0);
 }
