@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 23:00:40 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/06 18:40:48 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/06 20:13:46 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,7 @@ typedef struct s_ray
 	int				line_height;
 	int				draw_start;
 	int				draw_end;
-}				t_ray;
+}					t_ray;
 
 typedef struct s_keys
 {
