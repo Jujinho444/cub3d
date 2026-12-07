@@ -6,7 +6,7 @@
 #    By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 22:24:18 by aganz             #+#    #+#              #
-#    Updated: 2026/12/06 20:17:56 by aganz            ###   ########.fr        #
+#    Updated: 2026/12/07 11:42:36 by aganz            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,6 +60,8 @@ MLX			=	$(MLX_DIR)libmlx.a
 
 INCLUDES	=	-I.
 
+MAP = maps/valid/v01_basic.cub
+
 all: $(NAME)
 
 $(NAME): .mandatory
@@ -97,6 +99,9 @@ bonus: .bonus
 	rm -f .mandatory
 	touch .bonus
 
-.PHONY: all clean fclean re bonus
+valgrind: $(NAME)
+	valgrind --leak-check=full --show-leak-kinds=all --track-fds=yes ./$(NAME) $(MAP)
+
+.PHONY: all clean fclean re bonus valgrind
 
 -include $(DEPS)

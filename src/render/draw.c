@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:11:01 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:11:15 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/07 11:34:41 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/07 11:34:45 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
