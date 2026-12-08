@@ -24,6 +24,7 @@ static void	setup_hooks(t_game *game)
 		handle_mouse_move, game);
 	mlx_mouse_move(game->mlx.mlx_ptr, game->mlx.window_ptr,
 		WIN_WIDTH / 2, WIN_HEIGHT / 2);
+	mlx_mouse_hide(game->mlx.mlx_ptr, game->mlx.window_ptr);
 	game->mouse_x = WIN_WIDTH / 2;
 }
 

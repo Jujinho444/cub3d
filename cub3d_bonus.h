@@ -40,7 +40,7 @@
 # define KEY_ESC	65307
 
 //define mouse
-# define MOUSE_SENSITIVITY	0.0005
+# define MOUSE_SENSITIVITY	0.003
 
 //define speed
 # define MOVE_SPEED 3.0
