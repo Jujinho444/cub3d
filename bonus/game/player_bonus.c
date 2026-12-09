@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:32:52 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/30 11:32:52 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:22:53 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:22:53 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ static void	rotate_player(t_player *player, double angle)
 	player->camera_plane = vec_rotate(player->camera_plane, angle);
 }
 
-
 static t_vector	get_move_direction(t_keys *keys, t_vector player_direction)
 {
 	int			front;
@@ -77,4 +76,3 @@ void	update_player(t_game *game, double delta_time)
 	if (game->keys.right)
 		rotate_player(player, angle);
 }
-

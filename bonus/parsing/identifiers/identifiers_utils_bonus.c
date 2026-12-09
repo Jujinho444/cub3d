@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   identifiers_utils_bonus.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:15:49 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:15:49 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:00:07 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:00:07 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

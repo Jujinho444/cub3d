@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_bonus.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 17:59:40 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 17:59:40 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:22:03 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:22:16 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	draw_map_fov(t_game *game, t_map_view *view)
 		screen_x = i * (WIN_WIDTH - 1) / (MAP_FOV_RAYS - 1);
 		ray_dir = get_ray_dir(&game->player, screen_x);
 		impact_px = cell_to_px(view, get_impact_position(game->player.position,
-			ray_dir, game->z_buffer[screen_x]));
+					ray_dir, game->z_buffer[screen_x]));
 		draw_segment(view->img,
 			position_px, impact_px, MAP_FOV_COLOR);
 		i++;
@@ -38,8 +38,8 @@ void	draw_map_grid(t_game *game, t_map_view *view)
 {
 	t_vector		pixel;
 	t_cell_range	range;
-	int			x;
-	int			y;
+	int				x;
+	int				y;
 
 	range = get_visible_cells(view, &game->scene.map);
 	y = range.start.y;
@@ -49,7 +49,8 @@ void	draw_map_grid(t_game *game, t_map_view *view)
 		while (x <= range.end.x)
 		{
 			pixel = cell_to_px(view, vec_new(x, y));
-			draw_square(view->img, pixel, view->tile_size, map_colors(game->scene.map.grid[y][x]));
+			draw_square(view->img, pixel, view->tile_size,
+				map_colors(game->scene.map.grid[y][x]));
 			x++;
 		}
 		y++;
@@ -84,4 +85,3 @@ void	draw_minimap(t_game *game)
 	draw_map_fov(game, &game->minimap_view);
 	draw_map_player(game, &game->minimap_view);
 }
-

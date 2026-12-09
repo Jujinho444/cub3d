@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_loop_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:14:55 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:14:55 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:59:20 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:59:20 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ int	game_loop(t_game *game)
 		delta_time = MAX_DELTA_TIME;
 	if (delta_time < 0)
 		delta_time = 0;
-	update_player(game, delta_time);
+	if (!game->show_full_map)
+		update_player(game, delta_time);
 	render_frame(game);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_exit_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:14:38 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:14:38 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:59:06 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:59:06 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

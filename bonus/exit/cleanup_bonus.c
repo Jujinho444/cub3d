@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 13:55:55 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/08 13:56:03 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:58:55 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:58:55 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

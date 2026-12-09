@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 13:47:59 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/08 13:55:11 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:01:57 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:02:01 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,11 @@ int	init_mlx(t_game *game)
 			WIN_HEIGHT, "cub3d");
 	if (!game->mlx.window_ptr)
 		return (print_error("Failed to open window"));
-	if (!init_image(game->mlx.mlx_ptr, &game->mlx.frame_buffer, WIN_WIDTH, WIN_HEIGHT))
+	if (!init_image(game->mlx.mlx_ptr, &game->mlx.frame_buffer,
+			WIN_WIDTH, WIN_HEIGHT))
 		return (0);
-	if (!init_image(game->mlx.mlx_ptr, &game->mlx.minimap_buffer, MINIMAP_SIZE, MINIMAP_SIZE))
+	if (!init_image(game->mlx.mlx_ptr, &game->mlx.minimap_buffer,
+			MINIMAP_SIZE, MINIMAP_SIZE))
 		return (0);
 	return (init_textures(game));
 }

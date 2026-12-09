@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 18:03:57 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 18:04:38 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:16:07 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:16:11 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,22 +64,7 @@ int	get_texel(t_img *texture, int x, int y)
 
 void	render_frame(t_game *game)
 {
-	t_ray		ray;
-	t_column	col;
-	int			x;
-
-	x = 0;
-	while (x < WIN_WIDTH)
-	{
-		ray = cast_ray(game, x);
-		game->z_buffer[x] = ray.perp_wall_dist;
-		if (!game->show_full_map)
-		{
-			init_column(&col, &ray, game);
-			draw_column(game, &col, x);
-		}
-		x++;
-	}
+	raycast_screen(game);
 	if (game->show_full_map)
 		draw_map(game);
 	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,

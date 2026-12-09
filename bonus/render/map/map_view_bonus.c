@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_view_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 13:33:12 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 13:33:52 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:21:56 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:21:56 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 t_vector	cell_to_px(t_map_view *view, t_vector position)
 {
 	return (vec_add(vec_scale(vec_subtract(position, view->center_cell),
-		view->tile_size), view->center_px));
+				view->tile_size), view->center_px));
 }
 
 t_cell_range	get_visible_cells(t_map_view *view, t_map *map)
@@ -44,7 +44,7 @@ void	fill_image(t_img *img, int color)
 {
 	int		x;
 	int		y;
-	
+
 	y = 0;
 	while (y < img->height)
 	{

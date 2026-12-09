@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 11:34:12 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/07 11:34:12 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:49:38 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:16:40 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@
 # define COLOR_UNSET -1
 # define MIN_PERP_WALL_DIST 0.0001
 # define MAX_DELTA_TIME 0.05 // Delta time = seconds passed since last frame
-
 
 typedef enum e_wall_side
 {
@@ -276,85 +275,85 @@ t_point		get_player_cell(t_player *player);
 void		init_step_and_side(t_ray *ray, t_vector position);
 
 //CLEANUP.C
-int	cleanup_game(t_game *game);
+int			cleanup_game(t_game *game);
 
 // COLORS.C
-int		read_component(char *string, int *i, int *component);
-int		parse_color(char *value);
+int			read_component(char *string, int *i, int *component);
+int			parse_color(char *value);
 
 //DRAW.C
-void	put_pixel(t_img *img, int x, int y, int color);
-void	draw_background(t_game *game);
+void		put_pixel(t_img *img, int x, int y, int color);
+void		draw_background(t_game *game);
 
 //EVENTS.C
-int		handle_keypress(int keycode, t_game *game);
+int			handle_keypress(int keycode, t_game *game);
 
 // FREE.C
-void	free_char_tab(char **tab);
-void	free_scene(t_scene *scene);
+void		free_char_tab(char **tab);
+void		free_scene(t_scene *scene);
 
 //GAME_EXIT.C
-int		close_game(t_game *game);
+int			close_game(t_game *game);
 
 //IDENTIFIERS_UTILS.C
-int		get_identifier(char *line);
-int		is_set(t_scene *scene, int id);
-int		all_found(t_scene *scene);
+int			get_identifier(char *line);
+int			is_set(t_scene *scene, int id);
+int			all_found(t_scene *scene);
 
 // INIT.C
-void	init_scene(t_scene *scene);
-void	init_game(t_game *game);
+void		init_scene(t_scene *scene);
+void		init_game(t_game *game);
 
 // MAP_UTILS.C
-int		line_length(char *line);
-int		is_player_char(char c);
-int		is_walkable(char c);
-int		set_player_start(t_scene *scene, char c, int y, int x);
-int		has_void_neighbour(char **grid, int y, int x);
+int			line_length(char *line);
+int			is_player_char(char c);
+int			is_walkable(char c);
+int			set_player_start(t_scene *scene, char c, int y, int x);
+int			has_void_neighbour(char **grid, int y, int x);
 
 // MAP_VALIDATION.C
-int		check_chars(t_map *map);
-int		check_closed(t_map *map);
-int		check_map_char(char c);
-int		find_player(t_scene *scene);
-int		validate_map(t_scene *scene);
+int			check_chars(t_map *map);
+int			check_closed(t_map *map);
+int			check_map_char(char c);
+int			find_player(t_scene *scene);
+int			validate_map(t_scene *scene);
 
 //MLX_INIT.C
-int		init_mlx(t_game *game);
-int		init_frame(t_game *game);
+int			init_mlx(t_game *game);
+int			init_frame(t_game *game);
 
 // PARSE_MAP.C
-int		get_map_size(char **filecontent, int start, t_map *map);
-char	*create_row(int width);
-int		build_map_grid(char **filecontent, int start, t_map *map);
-int		is_map_line(char *line);
+int			get_map_size(char **filecontent, int start, t_map *map);
+char		*create_row(int width);
+int			build_map_grid(char **filecontent, int start, t_map *map);
+int			is_map_line(char *line);
 
 // PARSE_FILE.C
-char	**append_line(char **filecontent, char *line);
-char	**read_file(int fd);
-char	**load_file(char *path);
-int		parse_content(char **file, t_scene *scene);
-int		parse_file(char *path, t_scene *scene);
+char		**append_line(char **filecontent, char *line);
+char		**read_file(int fd);
+char		**load_file(char *path);
+int			parse_content(char **file, t_scene *scene);
+int			parse_file(char *path, t_scene *scene);
 
 // PARSE_IDENTIFIERS.C
-char	*extract_value(char *line, int id);
-int		store_value(t_scene *scene, int id, char *value);
-int		parse_line(char *filecontent_line, t_scene *scene);
-int		parse_identifiers(char **filecontent, t_scene *scene);
+char		*extract_value(char *line, int id);
+int			store_value(t_scene *scene, int id, char *value);
+int			parse_line(char *filecontent_line, t_scene *scene);
+int			parse_identifiers(char **filecontent, t_scene *scene);
 
 // PATH_VALIDATION.C
-int		check_extension(char *filename);
-int		check_path(char *filename);
+int			check_extension(char *filename);
+int			check_path(char *filename);
 
 // TEXTURES_INIT.C
-int		load_texture(void *mlx_ptr, char *path, t_img *img);
-int		init_textures(t_game *game);
+int			load_texture(void *mlx_ptr, char *path, t_img *img);
+int			init_textures(t_game *game);
 
 //UTILS.C
-int		chartab_length(char **tab);
-int		skip_spaces(char *line);
-int		is_empty(char *line);
-int		format_error(char *msg);
-int		system_error(char *msg);
+int			chartab_length(char **tab);
+int			skip_spaces(char *line);
+int			is_empty(char *line);
+int			format_error(char *msg);
+int			system_error(char *msg);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/08 14:01:02 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/08 14:01:42 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:56:35 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:56:39 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,8 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	init_player(&game);
-	init_full_map_view(&game.full_map_view, &game.scene.map, &game.mlx.frame_buffer);
+	init_full_map_view(&game.full_map_view,
+		&game.scene.map, &game.mlx.frame_buffer);
 	if (!init_mlx(&game))
 	{
 		cleanup_game(&game);

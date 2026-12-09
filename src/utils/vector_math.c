@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vector_math.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 20:24:01 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/06 20:24:03 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:52:10 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:52:10 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

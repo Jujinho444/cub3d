@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 19:13:05 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 19:13:12 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:17:16 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:19:58 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -194,77 +194,77 @@ typedef struct s_game
 
 // INIT
 /*init_bonus.c*/
-void		init_scene(t_scene *scene);
-void		init_minimap_view(t_map_view *view, t_img *img);
-void		init_game(t_game *game);
-void		init_full_map_view(t_map_view *view, t_map *map, t_img *img);
-void		init_player(t_game *game);
+void			init_scene(t_scene *scene);
+void			init_minimap_view(t_map_view *view, t_img *img);
+void			init_game(t_game *game);
+void			init_full_map_view(t_map_view *view, t_map *map, t_img *img);
+void			init_player(t_game *game);
 /*mlx_init_bonus.c*/
-int			init_mlx(t_game *game);
-int			init_image(void *mlx_ptr, t_img *img, int width, int height);
+int				init_mlx(t_game *game);
+int				init_image(void *mlx_ptr, t_img *img, int width, int height);
 /*texture_init_bonus.c*/
-int			load_texture(void *mlx_ptr, char *path, t_img *img);
-int			init_textures(t_game *game);
+int				load_texture(void *mlx_ptr, char *path, t_img *img);
+int				init_textures(t_game *game);
 
 // PARSING
 /*parse_file_bonus.c*/
-char		**append_line(char **lines, char *line);
-char		**read_file(int fd);
-char		**load_file(char *path);
-int			parse_content(char **lines, t_scene *scene);
-int			parse_file(char *path, t_scene *scene);
+char			**append_line(char **lines, char *line);
+char			**read_file(int fd);
+char			**load_file(char *path);
+int				parse_content(char **lines, t_scene *scene);
+int				parse_file(char *path, t_scene *scene);
 /*path_validation_bonus.c*/
-int			check_extension(char *filename);
-int			check_not_directory(char *filename);
+int				check_extension(char *filename);
+int				check_not_directory(char *filename);
 // identifiers
 /*colors_bonus.c*/
-int			read_component(char *string, int *i, int *component);
-int			parse_color(char *value);
+int				read_component(char *string, int *i, int *component);
+int				parse_color(char *value);
 /*identifiers_utils_bonus.c*/
-int			get_identifier(char *line);
-int			is_id_set(t_scene *scene, int id);
-int			all_id_found(t_scene *scene);
+int				get_identifier(char *line);
+int				is_id_set(t_scene *scene, int id);
+int				all_id_found(t_scene *scene);
 /* parse_identifier_bonus.c*/
-char		*extract_value(char *line, int id);
-int			store_value(t_scene *scene, int id, char *value);
-int			parse_line(char *line, t_scene *scene);
-int			parse_identifiers(char **lines, t_scene *scene);
+char			*extract_value(char *line, int id);
+int				store_value(t_scene *scene, int id, char *value);
+int				parse_line(char *line, t_scene *scene);
+int				parse_identifiers(char **lines, t_scene *scene);
 // map
 /*map_utils_bonus.c*/
-int			line_length(char *line);
-int			is_player_char(char c);
-int			is_walkable(char c);
-int			set_player_start(t_scene *scene, char c, int y, int x);
-int			has_void_neighbour(char **grid, int y, int x);
+int				line_length(char *line);
+int				is_player_char(char c);
+int				is_walkable(char c);
+int				set_player_start(t_scene *scene, char c, int y, int x);
+int				has_void_neighbour(char **grid, int y, int x);
 /*map_validation_bonus.c*/
-int			check_map_chars(t_map *map);
-int			check_map_closed(t_map *map);
-int			is_valid_map_char(char c);
-int			find_player(t_scene *scene);
-int			validate_map(t_scene *scene);
+int				check_map_chars(t_map *map);
+int				check_map_closed(t_map *map);
+int				is_valid_map_char(char c);
+int				find_player(t_scene *scene);
+int				validate_map(t_scene *scene);
 /*parse_map_bonus.c*/
-int			get_map_size(char **lines, int start, t_map *map);
-char		*create_padded_row(int width);
-int			build_map_grid(char **lines, int start, t_map *map);
-int			is_map_line(char *line);
+int				get_map_size(char **lines, int start, t_map *map);
+char			*create_padded_row(int width);
+int				build_map_grid(char **lines, int start, t_map *map);
+int				is_map_line(char *line);
 
 // GAME
 /*game_loop_bonus.c*/
-int			game_loop(t_game *game);
+int				game_loop(t_game *game);
 /*events_bonus.c*/
-int			handle_keypress(int keycode, t_game *game);
-int			handle_keyrelease(int keycode, t_game *game);
+int				handle_keypress(int keycode, t_game *game);
+int				handle_keyrelease(int keycode, t_game *game);
 /*player_bonus.c*/
-void		update_player(t_game *game, double delta_time);
+void			update_player(t_game *game, double delta_time);
 
 // RENDER
 // Map
 /*map_bonus.c*/
-void		draw_minimap(t_game *game);
-void		draw_map(t_game *game);
-void		draw_map_fov(t_game *game, t_map_view *view);
-void		draw_map_player(t_game *game, t_map_view *view);
-void		draw_map_grid(t_game *game, t_map_view *view);
+void			draw_minimap(t_game *game);
+void			draw_map(t_game *game);
+void			draw_map_fov(t_game *game, t_map_view *view);
+void			draw_map_player(t_game *game, t_map_view *view);
+void			draw_map_grid(t_game *game, t_map_view *view);
 /*map_view_bonus.c*/
 void			fill_image(t_img *img, int color);
 t_vector		cell_to_px(t_map_view *view, t_vector position);
@@ -272,53 +272,56 @@ t_vector		get_impact_position(t_vector pos, t_vector dir, double dist);
 t_cell_range	get_visible_cells(t_map_view *view, t_map *map);
 int				map_colors(char c);
 /*draw_bonus.c*/
-void		put_pixel(t_img *img, int x, int y, int color);
-void		draw_square(t_img *img, t_vector corner_px, int size, int color);
-void		draw_column(t_game *game, t_column *col, int x);
-void		draw_segment(t_img *img, t_vector start_px, t_vector end_px, int color);
+void			put_pixel(t_img *img, int x, int y, int color);
+void			draw_square(t_img *img, t_vector corner_px,
+					int size, int color);
+void			draw_column(t_game *game, t_column *col, int x);
+void			draw_segment(t_img *img, t_vector start_px,
+					t_vector end_px, int color);
 /*raycast_bonus.c*/
-void		init_ray(t_ray *ray, t_player *player, int screen_x);
-void		find_wall(t_ray *ray, char **map_grid);
-void		compute_wall_hit(t_ray *ray, t_player *player);
-t_ray		cast_ray(t_game *game, int screen_x);
+void			init_ray(t_ray *ray, t_player *player, int screen_x);
+void			find_wall(t_ray *ray, char **map_grid);
+void			compute_wall_hit(t_ray *ray, t_player *player);
+t_ray			cast_ray(t_game *game, int screen_x);
+void			raycast_screen(t_game *game);
 /*render_bonus.c*/
-void		render_frame(t_game *game);
-int			get_texel(t_img *texture, int x, int y);
-void		init_column(t_column *col, t_ray *ray, t_game *game);
+void			render_frame(t_game *game);
+int				get_texel(t_img *texture, int x, int y);
+void			init_column(t_column *col, t_ray *ray, t_game *game);
 
 // EXIT
 /*cleanup_bonus.c*/
-int			cleanup_game(t_game *game);
+int				cleanup_game(t_game *game);
 /*free_bonus.c*/
-void		free_char_tab(char **tab);
-void		free_scene(t_scene *scene);
+void			free_char_tab(char **tab);
+void			free_scene(t_scene *scene);
 /*game_exit_bonus.c*/
-int			close_game(t_game *game);
+int				close_game(t_game *game);
 
 // UTILS
 /*utils_bonus.c*/
-int			chartab_length(char **tab);
-int			count_leading_spaces(char *line);
-int			is_blank_line(char *line);
-int			print_error(char *msg);
-int			system_error(char *msg);
+int				chartab_length(char **tab);
+int				count_leading_spaces(char *line);
+int				is_blank_line(char *line);
+int				print_error(char *msg);
+int				system_error(char *msg);
 /*vector_bonus.c*/
-t_vector	vec_new(double x, double y);
-t_vector	vec_add(t_vector vector_a, t_vector vector_b);
-t_vector	vec_subtract(t_vector vector_a, t_vector vector_b);
-t_vector	vec_scale(t_vector vector, double factor);
-t_vector	vec_divide(t_vector vector, double divisor);
+t_vector		vec_new(double x, double y);
+t_vector		vec_add(t_vector vector_a, t_vector vector_b);
+t_vector		vec_subtract(t_vector vector_a, t_vector vector_b);
+t_vector		vec_scale(t_vector vector, double factor);
+t_vector		vec_divide(t_vector vector, double divisor);
 /*vector_math_bonus.c*/
-double		vec_length(t_vector vector);
-t_vector	vec_perpendicular_right(t_vector vector);
-t_vector	vec_rotate(t_vector vector, double angle);
-t_vector	vec_normalize(t_vector vector);
+double			vec_length(t_vector vector);
+t_vector		vec_perpendicular_right(t_vector vector);
+t_vector		vec_rotate(t_vector vector, double angle);
+t_vector		vec_normalize(t_vector vector);
 /*time_bonus.c*/
-double		get_time_seconds(void);
+double			get_time_seconds(void);
 /*raycast_utils_bonus.c*/
-t_vector	get_ray_dir(t_player *player, int screen_x);
-t_vector	get_delta_dist(t_vector ray_dir);
-t_point		get_player_cell(t_player *player);
-void		init_step_and_side(t_ray *ray, t_vector position);
+t_vector		get_ray_dir(t_player *player, int screen_x);
+t_vector		get_delta_dist(t_vector ray_dir);
+t_point			get_player_cell(t_player *player);
+void			init_step_and_side(t_ray *ray, t_vector position);
 
 #endif

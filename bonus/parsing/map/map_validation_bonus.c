@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_validation_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 20:37:06 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/06 20:37:12 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:00:26 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:00:26 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

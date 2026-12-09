@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 14:56:12 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/07 14:59:24 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:01:05 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:01:05 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
