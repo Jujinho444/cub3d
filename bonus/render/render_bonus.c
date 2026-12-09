@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:35:59 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/30 11:36:20 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 18:03:57 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 18:04:38 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,11 +73,21 @@ void	render_frame(t_game *game)
 	{
 		ray = cast_ray(game, x);
 		game->z_buffer[x] = ray.perp_wall_dist;
-		init_column(&col, &ray, game);
-		draw_column(game, &col, x);
+		if (!game->show_full_map)
+		{
+			init_column(&col, &ray, game);
+			draw_column(game, &col, x);
+		}
 		x++;
 	}
-	draw_minimap(game);
+	if (game->show_full_map)
+		draw_map(game);
 	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
 		game->mlx.frame_buffer.img_ptr, 0, 0);
+	if (!game->show_full_map)
+	{
+		draw_minimap(game);
+		mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
+			game->mlx.minimap_buffer.img_ptr, MINIMAP_MARGIN, MINIMAP_MARGIN);
+	}
 }

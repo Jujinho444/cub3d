@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:14:45 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:14:45 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/07 16:07:43 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/07 17:06:35 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ int	handle_keypress(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
 		close_game(game);
+	else if (keycode == KEY_M)
+		game->show_full_map = !game->show_full_map;
 	else
 		set_key_state(&game->keys, keycode, 1);
 	return (0);

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 12:01:48 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/03 12:01:48 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/07 14:56:12 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/07 14:59:24 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,20 @@ void	put_pixel(t_img *img, int x, int y, int color)
 	*(unsigned int *)pixel_address = color;
 }
 
-void	draw_square(t_img *img, t_point pixel, int size, int color)
+void	draw_square(t_img *img, t_vector corner_px, int size, int color)
 {
 	int	x;
 	int	y;
 
 	y = 0;
+	corner_px.x = floor(corner_px.x);
+	corner_px.y = floor(corner_px.y);
 	while (y < size)
 	{
 		x = 0;
 		while (x < size)
 		{
-			put_pixel(img, pixel.x + x, pixel.y + y, color);
+			put_pixel(img, corner_px.x + x, corner_px.y + y, color);
 			x++;
 		}
 		y++;

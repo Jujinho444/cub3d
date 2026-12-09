@@ -5,13 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 20:33:13 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/06 20:33:49 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:13:05 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:13:12 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CUB3D_H
-# define CUB3D_H
+#ifndef CUB3D_BONUS_H
+# define CUB3D_BONUS_H
 
 # include "mlx/mlx.h"
 # include "libft/libft.h"
@@ -38,6 +38,7 @@
 # define KEY_LEFT	65361
 # define KEY_RIGHT	65363
 # define KEY_ESC	65307
+# define KEY_M		109
 
 //define speed
 # define MOVE_SPEED 3.0
@@ -49,14 +50,15 @@
 # define WALL_MARGIN 0.2
 # define MIN_PERP_WALL_DIST 0.0001
 # define MAX_DELTA_TIME 0.05 // Delta time = seconds passed since last frame
+# define MINIMAP_SIZE 360
+# define MINIMAP_MARGIN 20
 # define MINIMAP_TILE 24
-# define MINIMAP_PLAYER_SIZE 6 // MINIMAP_TILE / 4
-# define MINIMAP_WALL 0x000000
-# define MINIMAP_VOID 0xFFFFFF
-# define MINIMAP_FLOOR 0x00129A
-# define MINIMAP_PLAYER 0xEB3324
-# define MINIMAP_FOV_COLOR 0xFFFD55
-# define MINIMAP_FOV_RAYS 42
+# define MAP_WALL_COLOR 0x000000
+# define MAP_VOID_COLOR 0xFFFFFF
+# define MAP_FLOOR_COLOR 0x00129A
+# define MAP_PLAYER_COLOR 0xEB3324
+# define MAP_FOV_COLOR 0xFFFD55
+# define MAP_FOV_RAYS 42
 
 typedef enum e_wall_side
 {
@@ -144,6 +146,20 @@ typedef struct s_map
 	int		height;
 }				t_map;
 
+typedef struct s_map_view
+{
+	t_img		*img;
+	t_vector	center_cell;
+	t_vector	center_px;
+	int			tile_size;
+	t_point		size_px;
+}				t_map_view;
+
+typedef struct s_cell_range
+{
+	t_point	start;
+	t_point	end;
+}				t_cell_range;
 typedef struct s_scene
 {
 	int			floor_color;
@@ -159,6 +175,7 @@ typedef struct s_mlx
 	void	*mlx_ptr;
 	void	*window_ptr;
 	t_img	frame_buffer;
+	t_img	minimap_buffer;
 }				t_mlx;
 
 typedef struct s_game
@@ -170,16 +187,21 @@ typedef struct s_game
 	t_scene		scene;
 	double		last_frame_time;
 	double		z_buffer[WIN_WIDTH];
+	t_map_view	minimap_view;
+	t_map_view	full_map_view;
+	bool		show_full_map;
 }				t_game;
 
 // INIT
-/*init.c_bonus*/
+/*init_bonus.c*/
 void		init_scene(t_scene *scene);
+void		init_minimap_view(t_map_view *view, t_img *img);
 void		init_game(t_game *game);
+void		init_full_map_view(t_map_view *view, t_map *map, t_img *img);
 void		init_player(t_game *game);
 /*mlx_init_bonus.c*/
 int			init_mlx(t_game *game);
-int			init_frame(t_game *game);
+int			init_image(void *mlx_ptr, t_img *img, int width, int height);
 /*texture_init_bonus.c*/
 int			load_texture(void *mlx_ptr, char *path, t_img *img);
 int			init_textures(t_game *game);
@@ -195,7 +217,7 @@ int			parse_file(char *path, t_scene *scene);
 int			check_extension(char *filename);
 int			check_not_directory(char *filename);
 // identifiers
-/*colors.c_bonus*/
+/*colors_bonus.c*/
 int			read_component(char *string, int *i, int *component);
 int			parse_color(char *value);
 /*identifiers_utils_bonus.c*/
@@ -236,17 +258,24 @@ int			handle_keyrelease(int keycode, t_game *game);
 void		update_player(t_game *game, double delta_time);
 
 // RENDER
+// Map
+/*map_bonus.c*/
+void		draw_minimap(t_game *game);
+void		draw_map(t_game *game);
+void		draw_map_fov(t_game *game, t_map_view *view);
+void		draw_map_player(t_game *game, t_map_view *view);
+void		draw_map_grid(t_game *game, t_map_view *view);
+/*map_view_bonus.c*/
+void			fill_image(t_img *img, int color);
+t_vector		cell_to_px(t_map_view *view, t_vector position);
+t_vector		get_impact_position(t_vector pos, t_vector dir, double dist);
+t_cell_range	get_visible_cells(t_map_view *view, t_map *map);
+int				map_colors(char c);
 /*draw_bonus.c*/
 void		put_pixel(t_img *img, int x, int y, int color);
-void		draw_background(t_game *game);
-void		draw_square(t_img *img, t_point pixel, int size, int color);
+void		draw_square(t_img *img, t_vector corner_px, int size, int color);
 void		draw_column(t_game *game, t_column *col, int x);
 void		draw_segment(t_img *img, t_vector start_px, t_vector end_px, int color);
-/*minimap_bonus.c*/
-void		draw_minimap(t_game *game);
-void		draw_minimap_fov(t_game *game);
-void		draw_minimap_player(t_game *game);
-void		draw_minimap_grid(t_game *game);
 /*raycast_bonus.c*/
 void		init_ray(t_ray *ray, t_player *player, int screen_x);
 void		find_wall(t_ray *ray, char **map_grid);

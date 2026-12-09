@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:18:03 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:18:03 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/08 14:01:02 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/08 14:01:42 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	init_player(&game);
+	init_full_map_view(&game.full_map_view, &game.scene.map, &game.mlx.frame_buffer);
 	if (!init_mlx(&game))
 	{
 		cleanup_game(&game);
@@ -47,6 +48,5 @@ int	main(int argc, char **argv)
 	mlx_loop_hook(game.mlx.mlx_ptr, game_loop, &game);
 	game.last_frame_time = get_time_seconds();
 	mlx_loop(game.mlx.mlx_ptr);
-	cleanup_game(&game);
 	return (0);
 }

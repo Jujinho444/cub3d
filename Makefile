@@ -6,7 +6,7 @@
 #    By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/16 22:24:18 by aganz             #+#    #+#              #
-#    Updated: 2026/12/07 11:42:36 by aganz            ###   ########.fr        #
+#    Updated: 2026/12/09 17:54:57 by aganz            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -37,7 +37,7 @@ SRCS_BONUS	=	bonus/main_bonus.c \
 				bonus/parsing/identifiers/identifiers_utils_bonus.c \
 				bonus/parsing/identifiers/parse_identifier_bonus.c \
 				bonus/game/game_loop_bonus.c bonus/game/events_bonus.c bonus/game/player_bonus.c \
-				bonus/render/draw_bonus.c bonus/render/minimap_bonus.c bonus/render/raycast_bonus.c \
+				bonus/render/draw_bonus.c bonus/render/map/map_view_bonus.c bonus/render/map/map_bonus.c bonus/render/raycast_bonus.c \
 				bonus/render/render_bonus.c bonus/exit/cleanup_bonus.c bonus/exit/free_bonus.c \
 				bonus/exit/game_exit_bonus.c bonus/utils/utils_bonus.c bonus/utils/vector_bonus.c \
 				bonus/utils/vector_math_bonus.c bonus/utils/time_bonus.c bonus/utils/raycast_utils_bonus.c

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:14:26 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:14:26 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/08 13:55:55 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/08 13:56:03 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ static void	destroy_images(t_game *game)
 
 	i = 0;
 	destroy_image(game->mlx.mlx_ptr, &game->mlx.frame_buffer);
+	destroy_image(game->mlx.mlx_ptr, &game->mlx.minimap_buffer);
 	while (i < TEX_COUNT)
 	{
 		destroy_image(game->mlx.mlx_ptr, &game->textures[i]);
@@ -46,6 +47,7 @@ int	cleanup_game(t_game *game)
 			mlx_destroy_window(game->mlx.mlx_ptr, game->mlx.window_ptr);
 			game->mlx.window_ptr = NULL;
 		}
+		mlx_do_key_autorepeaton(game->mlx.mlx_ptr);
 		mlx_destroy_display(game->mlx.mlx_ptr);
 		free(game->mlx.mlx_ptr);
 		game->mlx.mlx_ptr = NULL;
