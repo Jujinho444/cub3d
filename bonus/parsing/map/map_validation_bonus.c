@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:00:26 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:00:26 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:14:01 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:14:01 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int	check_map_closed(t_map *map)
 		x = 0;
 		while (map->grid[y][x])
 		{
-			if (is_walkable(map->grid[y][x]))
+			if (map->grid[y][x] != '1' && map->grid[y][x] != ' ')
 			{
 				if (has_void_neighbour(map->grid, y, x))
 					return (print_error("Unclosed map"));
@@ -99,6 +99,8 @@ int	validate_map(t_scene *scene)
 	if (!check_map_chars(&scene->map))
 		return (0);
 	if (!find_player(scene))
+		return (0);
+	if (!check_doors(scene))
 		return (0);
 	if (!check_map_closed(&scene->map))
 		return (0);

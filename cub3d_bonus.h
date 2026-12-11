@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:17:16 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:19:58 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:12:21 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:12:21 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@
 # define KEY_RIGHT	65363
 # define KEY_ESC	65307
 # define KEY_M		109
+# define KEY_SPACE	32
 
 //define speed
 # define MOVE_SPEED 3.0
@@ -58,7 +59,12 @@
 # define MAP_FLOOR_COLOR 0x00129A
 # define MAP_PLAYER_COLOR 0xEB3324
 # define MAP_FOV_COLOR 0xFFFD55
-# define MAP_FOV_RAYS 42
+# define MAP_FOV_RAYS 160
+# define DOOR_CLOSED 'D'
+# define DOOR_OPEN 'O'
+# define DOOR_REACH 1.0
+# define MAP_DOOR_OPEN_COLOR 0x17BF09
+# define MAP_DOOR_CLOSED_COLOR 0x9E0707
 
 typedef enum e_wall_side
 {
@@ -66,6 +72,7 @@ typedef enum e_wall_side
 	SOUTH,
 	WEST,
 	EAST,
+	DOOR,
 	TEX_COUNT
 }			t_wall_side;
 
@@ -230,6 +237,9 @@ int				store_value(t_scene *scene, int id, char *value);
 int				parse_line(char *line, t_scene *scene);
 int				parse_identifiers(char **lines, t_scene *scene);
 // map
+/*door_bonus.c*/
+int				check_doors(t_scene *scene);
+void			activate_door(t_game *game);
 /*map_utils_bonus.c*/
 int				line_length(char *line);
 int				is_player_char(char c);

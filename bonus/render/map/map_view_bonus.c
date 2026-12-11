@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:21:56 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:21:56 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:14:13 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:14:13 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,10 @@ void	fill_image(t_img *img, int color)
 
 int	map_colors(char c)
 {
+	if (c == DOOR_CLOSED)
+		return (MAP_DOOR_CLOSED_COLOR);
+	if (c == DOOR_OPEN)
+		return (MAP_DOOR_OPEN_COLOR);
 	if (is_walkable(c))
 		return (MAP_FLOOR_COLOR);
 	if (c == '1')

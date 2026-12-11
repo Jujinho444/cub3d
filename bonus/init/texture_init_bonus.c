@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   texture_init.c                                     :+:      :+:    :+:   */
+/*   texture_init_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 22:09:46 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:15:37 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:12:50 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:12:50 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ int	init_textures(t_game *game)
 	i = 0;
 	while (i < TEX_COUNT)
 	{
-		if (!load_texture(game->mlx.mlx_ptr, game->scene.texture_path[i],
+		if (game->scene.texture_path[i] != NULL
+			&& !load_texture(game->mlx.mlx_ptr, game->scene.texture_path[i],
 				&game->textures[i]))
 			return (0);
 		i++;

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:16:07 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:16:11 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:14:22 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:14:22 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	init_column(t_column *col, t_ray *ray, t_game *game)
 {
 	int		line_height;
 	double	perp_wall_dist;
+	char	hit_cell;
 
 	perp_wall_dist = ray->perp_wall_dist;
 	if (perp_wall_dist < MIN_PERP_WALL_DIST)
@@ -41,7 +42,11 @@ void	init_column(t_column *col, t_ray *ray, t_game *game)
 		col->draw_start = 0;
 	if (col->draw_end >= WIN_HEIGHT)
 		col->draw_end = WIN_HEIGHT - 1;
-	col->texture = &game->textures[ray->wall_side];
+	hit_cell = game->scene.map.grid[ray->current_cell.y][ray->current_cell.x];
+	if (hit_cell == DOOR_CLOSED)
+		col->texture = &game->textures[DOOR];
+	else
+		col->texture = &game->textures[ray->wall_side];
 	set_tex_coord(col, ray, line_height);
 }
 

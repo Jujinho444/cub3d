@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:00:07 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:00:07 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:13:06 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:13:06 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	get_identifier(char *line)
 {
 	static const char	*identifiers[ID_COUNT] = {"NO", "SO",
-		"WE", "EA", "F", "C"};
+		"WE", "EA", "DO", "F", "C"};
 	int					index;
 
 	index = 0;
@@ -46,7 +46,7 @@ int	all_id_found(t_scene *scene)
 	id = 0;
 	while (id < ID_COUNT)
 	{
-		if (!is_id_set(scene, id))
+		if (!is_id_set(scene, id) && id != DOOR)
 			return (0);
 		id++;
 	}

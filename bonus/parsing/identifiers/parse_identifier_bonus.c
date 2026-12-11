@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 20:00:14 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:00:14 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:13:16 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:13:16 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,12 +85,8 @@ int	parse_identifiers(char **lines, t_scene *scene)
 	{
 		if (!is_blank_line(lines[i]))
 		{
-			if (all_id_found(scene))
-			{
-				if (get_identifier(lines[i]) != -1)
-					return (print_error("identifier is duplicated"));
+			if (all_id_found(scene) && get_identifier(lines[i]) == -1)
 				return (i);
-			}
 			if (is_map_line(lines[i]))
 				return (print_error("missing element in header"));
 			if (!parse_line(lines[i], scene))
