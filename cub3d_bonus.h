@@ -174,6 +174,7 @@ typedef struct s_game
 	double		last_frame_time;
 	double		z_buffer[WIN_WIDTH];
 	int			mouse_x;
+	int			mouse_enabled;
 }				t_game;
 
 // INIT
@@ -241,6 +242,8 @@ void		update_player(t_game *game, double delta_time);
 /*mouse_bonus.c*/
 void		rotate_player(t_player *player, double angle);
 int			handle_mouse_move(int x, int y, t_game *game);
+int			handle_mouse_press(int button, int x, int y, t_game *game);
+int			handle_mouse_release(int button, int x, int y, t_game *game);
 void		update_mouse_move(t_game *game);
 
 // RENDER
