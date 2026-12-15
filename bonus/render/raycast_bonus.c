@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:17:24 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:17:24 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:10:35 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:15:58 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,4 +77,24 @@ t_ray	cast_ray(t_game *game, int screen_x)
 	find_wall(&ray, game->scene.map.grid);
 	compute_wall_hit(&ray, &game->player);
 	return (ray);
+}
+
+void	raycast_screen(t_game *game)
+{
+	t_ray		ray;
+	t_column	col;
+	int			x;
+
+	x = 0;
+	while (x < WIN_WIDTH)
+	{
+		ray = cast_ray(game, x);
+		game->z_buffer[x] = ray.perp_wall_dist;
+		if (!game->show_full_map)
+		{
+			init_column(&col, &ray, game);
+			draw_column(game, &col, x);
+		}
+		x++;
+	}
 }

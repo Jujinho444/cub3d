@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 19:16:24 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:16:24 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 20:00:39 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 20:00:39 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 11:40:06 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/07 11:40:16 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:52:27 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:52:27 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 

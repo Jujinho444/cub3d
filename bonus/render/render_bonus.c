@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:35:59 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/30 11:36:20 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/11 15:14:22 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/11 15:14:22 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	init_column(t_column *col, t_ray *ray, t_game *game)
 {
 	int		line_height;
 	double	perp_wall_dist;
+	char	hit_cell;
 
 	perp_wall_dist = ray->perp_wall_dist;
 	if (perp_wall_dist < MIN_PERP_WALL_DIST)
@@ -41,7 +42,11 @@ void	init_column(t_column *col, t_ray *ray, t_game *game)
 		col->draw_start = 0;
 	if (col->draw_end >= WIN_HEIGHT)
 		col->draw_end = WIN_HEIGHT - 1;
-	col->texture = &game->textures[ray->wall_side];
+	hit_cell = game->scene.map.grid[ray->current_cell.y][ray->current_cell.x];
+	if (hit_cell == DOOR_CLOSED)
+		col->texture = &game->textures[DOOR];
+	else
+		col->texture = &game->textures[ray->wall_side];
 	set_tex_coord(col, ray, line_height);
 }
 
@@ -64,20 +69,15 @@ int	get_texel(t_img *texture, int x, int y)
 
 void	render_frame(t_game *game)
 {
-	t_ray		ray;
-	t_column	col;
-	int			x;
-
-	x = 0;
-	while (x < WIN_WIDTH)
-	{
-		ray = cast_ray(game, x);
-		game->z_buffer[x] = ray.perp_wall_dist;
-		init_column(&col, &ray, game);
-		draw_column(game, &col, x);
-		x++;
-	}
-	draw_minimap(game);
+	raycast_screen(game);
+	if (game->show_full_map)
+		draw_map(game);
 	mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
 		game->mlx.frame_buffer.img_ptr, 0, 0);
+	if (!game->show_full_map)
+	{
+		draw_minimap(game);
+		mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
+			game->mlx.minimap_buffer.img_ptr, MINIMAP_MARGIN, MINIMAP_MARGIN);
+	}
 }

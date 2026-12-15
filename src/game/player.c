@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 20:24:57 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/06 20:24:57 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:54:34 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:54:44 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,4 +65,3 @@ void	update_player(t_game *game, double delta_time)
 	if (game->keys.right)
 		rotate_player(player, angle);
 }
-

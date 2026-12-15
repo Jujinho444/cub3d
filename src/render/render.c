@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 08:53:16 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/11/29 19:10:21 by jstrasse         ###   ########.ch       */
+/*   Created: 2026/12/09 19:53:53 by jstrasse          #+#    #+#             */
+/*   Updated: 2026/12/09 19:53:53 by jstrasse         ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
