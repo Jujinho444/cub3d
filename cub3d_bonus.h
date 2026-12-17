@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:12:21 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/15 22:02:51 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/16 22:25:31 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@
 # define MAP_FOV_RAYS 160
 # define DOOR_CLOSED 'D'
 # define DOOR_OPEN 'O'
+# define SPRITE_CHAR 'A'
 # define DOOR_REACH 1.0
 # define MAP_DOOR_OPEN_COLOR 0x17BF09
 # define MAP_DOOR_CLOSED_COLOR 0x9E0707
@@ -76,6 +77,7 @@ typedef enum e_wall_side
 	WEST,
 	EAST,
 	DOOR,
+	SPRITE,
 	TEX_COUNT
 }			t_wall_side;
 
@@ -170,6 +172,13 @@ typedef struct s_cell_range
 	t_point	start;
 	t_point	end;
 }				t_cell_range;
+
+typedef struct s_sprite
+{
+	t_vector	position;
+	double		distance;
+}				t_sprite;
+
 typedef struct s_scene
 {
 	int			floor_color;
@@ -202,6 +211,8 @@ typedef struct s_game
 	t_map_view	minimap_view;
 	t_map_view	full_map_view;
 	bool		show_full_map;
+	t_sprite	*sprites;
+	int			sprite_count;
 }				t_game;
 
 // INIT
@@ -262,6 +273,8 @@ int				get_map_size(char **lines, int start, t_map *map);
 char			*create_padded_row(int width);
 int				build_map_grid(char **lines, int start, t_map *map);
 int				is_map_line(char *line);
+/*sprite_bonus.c*/
+int				check_sprites(t_scene *scene);
 
 // GAME
 /*game_loop_bonus.c*/

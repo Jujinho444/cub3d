@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   identifiers_utils_bonus.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:13:06 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/11 15:13:06 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/16 22:11:15 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	get_identifier(char *line)
 {
 	static const char	*identifiers[ID_COUNT] = {"NO", "SO",
-		"WE", "EA", "DO", "F", "C"};
+		"WE", "EA", "DO", "SP", "F", "C"};
 	int					index;
 
 	index = 0;
@@ -46,7 +46,7 @@ int	all_id_found(t_scene *scene)
 	id = 0;
 	while (id < ID_COUNT)
 	{
-		if (!is_id_set(scene, id) && id != DOOR)
+		if (!is_id_set(scene, id) && id != DOOR && id != SPRITE)
 			return (0);
 		id++;
 	}

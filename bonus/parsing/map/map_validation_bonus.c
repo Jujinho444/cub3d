@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_validation_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:14:01 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/11 15:14:01 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/16 22:24:47 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	check_map_closed(t_map *map)
 
 int	is_valid_map_char(char c)
 {
-	static const char	valid_char[] = " 01NSWED";
+	static const char	valid_char[] = " 01NSWEDA";
 	int					i;
 
 	i = 0;
@@ -101,6 +101,8 @@ int	validate_map(t_scene *scene)
 	if (!find_player(scene))
 		return (0);
 	if (!check_doors(scene))
+		return (0);
+	if (!check_sprites(scene))
 		return (0);
 	if (!check_map_closed(&scene->map))
 		return (0);

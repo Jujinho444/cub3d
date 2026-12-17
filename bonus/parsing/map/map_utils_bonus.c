@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_utils_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:13:52 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/11 15:13:52 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/16 22:14:03 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	is_player_char(char c)
 
 int	is_walkable(char c)
 {
-	if (c == '0' || is_player_char(c) || c == DOOR_OPEN)
+	if (c == '0' || is_player_char(c) || c == DOOR_OPEN || c == SPRITE_CHAR)
 		return (1);
 	return (0);
 }
