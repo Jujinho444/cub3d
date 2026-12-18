@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:58:55 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 19:58:55 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/18 18:47:16 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,8 @@ int	cleanup_game(t_game *game)
 		free(game->mlx.mlx_ptr);
 		game->mlx.mlx_ptr = NULL;
 	}
+	free(game->sprites);
+	game->sprites = NULL;
 	free_scene(&game->scene);
 	return (0);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:56:35 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 19:56:39 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/18 18:49:20 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	init_game(&game);
-	if (!parse_file(argv[1], &game.scene))
+	if (!parse_file(argv[1], &game.scene) || !init_sprites(&game))
 	{
 		cleanup_game(&game);
 		return (1);

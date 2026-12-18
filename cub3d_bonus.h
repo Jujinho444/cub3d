@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:12:21 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/16 22:25:31 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/18 19:34:19 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,10 +65,13 @@
 # define MAP_FOV_RAYS 160
 # define DOOR_CLOSED 'D'
 # define DOOR_OPEN 'O'
-# define SPRITE_CHAR 'A'
 # define DOOR_REACH 1.0
 # define MAP_DOOR_OPEN_COLOR 0x17BF09
 # define MAP_DOOR_CLOSED_COLOR 0x9E0707
+# define SPRITE_CHAR 'A'
+# define SPRITE_FPS 8
+# define SPRITE_MIN_DEPTH 0.2
+# define TRANSPARENT_COLOR 0xFF00FF
 
 typedef enum e_wall_side
 {
@@ -179,6 +182,16 @@ typedef struct s_sprite
 	double		distance;
 }				t_sprite;
 
+typedef struct s_sprite_view
+{
+	double	depth;
+	int		size;
+	int		real_left;
+	int		real_top;
+	t_point	start;
+	t_point	end;
+}				t_sprite_view;
+
 typedef struct s_scene
 {
 	int			floor_color;
@@ -275,6 +288,8 @@ int				build_map_grid(char **lines, int start, t_map *map);
 int				is_map_line(char *line);
 /*sprite_bonus.c*/
 int				check_sprites(t_scene *scene);
+int				count_sprites(t_map *map);
+int				init_sprites(t_game *game);
 
 // GAME
 /*game_loop_bonus.c*/
@@ -322,6 +337,10 @@ void			raycast_screen(t_game *game);
 void			render_frame(t_game *game);
 int				get_texel(t_img *texture, int x, int y);
 void			init_column(t_column *col, t_ray *ray, t_game *game);
+
+/*sprite_render_bonus.c*/
+
+/*sprite_render_utils.c*/
 
 // EXIT
 /*cleanup_bonus.c*/
