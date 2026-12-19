@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:14:22 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/11 15:14:22 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/19 01:30:05 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,7 @@ void	render_frame(t_game *game)
 		game->mlx.frame_buffer.img_ptr, 0, 0);
 	if (!game->show_full_map)
 	{
+		render_sprites(game);
 		draw_minimap(game);
 		mlx_put_image_to_window(game->mlx.mlx_ptr, game->mlx.window_ptr,
 			game->mlx.minimap_buffer.img_ptr, MINIMAP_MARGIN, MINIMAP_MARGIN);

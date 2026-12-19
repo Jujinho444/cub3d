@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:12:21 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/18 19:34:19 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/19 01:46:49 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@
 # define MAP_DOOR_OPEN_COLOR 0x17BF09
 # define MAP_DOOR_CLOSED_COLOR 0x9E0707
 # define SPRITE_CHAR 'A'
-# define SPRITE_FPS 8
+# define SPRITE_FPS 3
 # define SPRITE_MIN_DEPTH 0.2
 # define TRANSPARENT_COLOR 0xFF00FF
 
@@ -339,8 +339,12 @@ int				get_texel(t_img *texture, int x, int y);
 void			init_column(t_column *col, t_ray *ray, t_game *game);
 
 /*sprite_render_bonus.c*/
+void			sort_sprites(t_game *game);
+void			render_sprites(t_game *game);
 
-/*sprite_render_utils.c*/
+/*sprite_render_utils_bonus.c*/
+int				project_sprite(t_player *player, t_sprite *sprite,
+					t_sprite_view *view);
 
 // EXIT
 /*cleanup_bonus.c*/

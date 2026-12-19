@@ -6,12 +6,11 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 22:27:55 by aganz             #+#    #+#             */
-/*   Updated: 2026/12/15 21:34:02 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/19 01:52:57 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d_bonus.h"
-
 
 int	handle_mouse_move(int x, int y, t_game *game)
 {

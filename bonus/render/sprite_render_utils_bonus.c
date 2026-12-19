@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:20:39 by aganz             #+#    #+#             */
-/*   Updated: 2026/12/18 19:58:00 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/19 01:53:43 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@ static void	transform_sprite(t_player *player, t_vector rel, double *depth,
 	double	inv_det;
 
 	inv_det = 1 / (player->camera_plane.x * player->direction.y
-		- player->direction.x * player->camera_plane.y);
+			- player->direction.x * player->camera_plane.y);
 	*right = inv_det * (player->direction.y * rel.x
-		- player->direction.x * rel.y);
+			- player->direction.x * rel.y);
 	*depth = inv_det * (player->camera_plane.x * rel.y
-		- player->camera_plane.y * rel.x);
+			- player->camera_plane.y * rel.x);
 }
 
 static void	limit_sprite_view(t_sprite_view *view)
@@ -60,4 +60,3 @@ int	project_sprite(t_player *player, t_sprite *sprite, t_sprite_view *view)
 	limit_sprite_view(view);
 	return (1);
 }
-
