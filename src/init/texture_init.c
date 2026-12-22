@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_init.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:52:39 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 19:53:34 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/22 23:06:28 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ int	load_texture(void *mlx_ptr, char *path, t_img *img)
 		return (print_error("Failed to load texture"));
 	img->data_address = mlx_get_data_addr(img->img_ptr,
 			&img->bits_per_pixel, &img->size_line, &img->endian);
+	if (img->bits_per_pixel != 32)
+		return (print_error("Unsupported bits per pixel"));
 	return (1);
 }
 

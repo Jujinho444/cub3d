@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_init.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:52:27 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 19:52:27 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/22 23:07:27 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ int	init_frame(t_game *game)
 		return (print_error("Failed to create new image"));
 	frame->data_address = mlx_get_data_addr(frame->img_ptr,
 			&frame->bits_per_pixel, &frame->size_line, &frame->endian);
+	if (frame->bits_per_pixel != 32)
+		return (print_error("Unsupported bits per pixel"));
 	frame->width = WIN_WIDTH;
 	frame->height = WIN_HEIGHT;
 	return (1);

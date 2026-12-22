@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_init_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jstrasse <jstrasse@student.42lausanne.ch>    +#+  +:+       +#+      */
+/*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:01:57 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/09 20:02:01 by jstrasse         ###   ########.ch       */
+/*   Updated: 2026/12/22 23:10:44 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ int	init_image(void *mlx_ptr, t_img *img, int width, int height)
 		return (print_error("Failed to create new image"));
 	img->data_address = mlx_get_data_addr(img->img_ptr,
 			&img->bits_per_pixel, &img->size_line, &img->endian);
+	if (img->bits_per_pixel != 32)
+		return (print_error("Unsupported bits per pixel"));
 	img->width = width;
 	img->height = height;
 	return (1);
