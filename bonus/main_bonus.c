@@ -6,7 +6,7 @@
 /*   By: aganz <aganz@student.42lausanne.ch>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:56:35 by jstrasse          #+#    #+#             */
-/*   Updated: 2026/12/18 18:49:20 by aganz            ###   ########.fr       */
+/*   Updated: 2026/12/22 16:07:08 by aganz            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,14 @@ static void	setup_hooks(t_game *game)
 		handle_mouse_release, game);
 	game->mouse_x = WIN_WIDTH / 2;
 	game->mouse_enabled = 0;
+}
+
+static void	launch_game(t_game *game)
+{
+	setup_hooks(game);
+	mlx_loop_hook(game->mlx.mlx_ptr, game_loop, game);
+	game->last_frame_time = get_time_seconds();
+	mlx_loop(game->mlx.mlx_ptr);
 }
 
 int	main(int argc, char **argv)
@@ -53,9 +61,6 @@ int	main(int argc, char **argv)
 		cleanup_game(&game);
 		return (1);
 	}
-	setup_hooks(&game);
-	mlx_loop_hook(game.mlx.mlx_ptr, game_loop, &game);
-	game.last_frame_time = get_time_seconds();
-	mlx_loop(game.mlx.mlx_ptr);
+	launch_game(&game);
 	return (0);
 }
