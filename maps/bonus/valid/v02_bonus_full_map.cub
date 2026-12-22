@@ -4,7 +4,7 @@ WE ./textures/west.xpm
 EA ./textures/east.xpm
 DO ./textures/door.xpm
 SP ./textures/zombie.xpm
-F 101,115,111
+F 101, 83, 101
 C 3,177,252
 
 111111111111111                11111111111                     11111111111111111

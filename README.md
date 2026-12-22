@@ -157,16 +157,14 @@ You can control the player's looking direction using the mouse by clicking on th
 - [DDA Line generation Algorithm in Computer Graphics](https://www.geeksforgeeks.org/computer-graphics/dda-line-generation-algorithm-computer-graphics/)
 
 ### Assets
--
+- Wall textures: by Screaming Brain Studios, [OpenGameArt](https://opengameart.org/content/tiny-texture-pack-1)
+- Door texture:
+- Zombie sprites: by Bevouliin, [OpenGameArt](https://opengameart.org/content/bevouliin-shadow-skull-game-asset)
 
 ### AI usage
 AI (Claude and ChatGPT) was used as a learning and support tool during the project. It was used for the following tasks:
 - Rephrasing and explaining theory and concepts (raycasting, DDA, vectors)
 - Code proofing and debugging
-- Checking Norm compliance (norminette) and memory leaks (valgrind)
-- Git versioning
-- Images conversion with ImageMagick
-- README proofing (english rewriting)
 
 The AI never wrote the project's code. It explained the concepts, we wrote the pseudocode and then the code ourselves, and the AI reviewed it and pointed out mistakes.
 
